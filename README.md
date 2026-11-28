@@ -5,7 +5,7 @@
 ## Installation
 
 ```bash
-quarto add mcanouil/quarto-gitlink@1.14.1
+quarto add mcanouil/quarto-gitlink@1.14.2
 ```
 
 This will install the extension under the `_extensions` subdirectory.
