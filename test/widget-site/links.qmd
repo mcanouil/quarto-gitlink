@@ -1,0 +1,5 @@
+---
+title: "Widget test: links"
+---
+
+Link rewriting is on for this page, so #123 must become a link, and the navbar widget must be present.
