@@ -1,0 +1,10 @@
+---
+title: "Custom pattern that looks like a comment anchor"
+extensions:
+  gitlink:
+    platform: noteforge
+    repository-name: owner/repo
+    custom-platforms-file: note-platforms.yml
+---
+
+Short reference: other/proj#note_5

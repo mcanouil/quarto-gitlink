@@ -1,0 +1,19 @@
+platforms:
+  noteforge:
+    display-name: Note Forge
+    base-url: https://noteforge.example.org
+    patterns:
+      issue:
+        - "#(%d+)"
+        - "([^/]+/[^/#]+)#note_(%d+)"
+      merge-request:
+        - "!(%d+)"
+      commit:
+        - "^(%x+)$"
+      user: "@(%w+)"
+    url-formats:
+      issue: "/{repo}/issues/{number}"
+      merge-request: "/{repo}/merge_requests/{number}"
+      pull: "/{repo}/merge_requests/{number}"
+      commit: "/{repo}/commit/{sha}"
+      user: "/{username}"

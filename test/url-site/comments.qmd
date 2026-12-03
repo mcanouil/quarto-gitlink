@@ -1,0 +1,17 @@
+---
+title: "Comment links"
+---
+
+Issue comment: https://github.com/quarto-dev/quarto-cli/issues/10291#issuecomment-2227353027
+
+Review in another repository: https://github.com/other/repo/pull/5#pullrequestreview-9
+
+Review comment autolink: <https://github.com/quarto-dev/quarto-cli/pull/1865#discussion_r1>
+
+In parentheses: (https://github.com/quarto-dev/quarto-cli/pull/1863#issuecomment-1215452392).
+
+GitLab note: https://gitlab.com/owner/proj/-/merge_requests/4#note_42
+
+Bitbucket comment: https://bitbucket.org/owner/repo/pull-requests/6#comment-99
+
+Other anchor: https://github.com/quarto-dev/quarto-cli/issues/2#event-1

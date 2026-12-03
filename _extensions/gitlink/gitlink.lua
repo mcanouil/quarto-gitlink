@@ -84,6 +84,17 @@ local COMMIT_SHA_SHORT_LENGTH = 7
 --- @type integer Minimum length for a valid git commit SHA
 local COMMIT_SHA_MIN_LENGTH = 7
 
+--- @type table<integer, string> URL anchors of an issue or pull request comment:
+--- GitHub and Gitea (`issuecomment-`, `discussion_r`, `pullrequestreview-`),
+--- GitLab (`note_`) and Bitbucket (`comment-`)
+local COMMENT_ANCHOR_PATTERNS = {
+  '^issuecomment%-%d+$',
+  '^discussion_r%d+$',
+  '^pullrequestreview%-%d+$',
+  '^note_%d+$',
+  '^comment%-%d+$',
+}
+
 --- @type string Class Quarto puts on the markdown-pipeline envelope elements
 local MARKDOWN_ENVELOPE_CLASS = 'quarto-markdown-envelope-contents'
 
@@ -757,7 +768,24 @@ local function match_commit_reference(config, text)
   return nil, nil, nil
 end
 
+--- Split a comment anchor from the end of a URL.
+--- @param text string The token text
+--- @return string The URL without its comment anchor, or the text unchanged
+--- @return boolean True if the text ended with a comment anchor
+local function split_comment_anchor(text)
+  local url, anchor = text:match('^([^#]+)#(.+)$')
+  if url then
+    for _, pattern in ipairs(COMMENT_ANCHOR_PATTERNS) do
+      if anchor:match(pattern) then
+        return url, true
+      end
+    end
+  end
+  return text, false
+end
+
 --- Process issues and merge requests
+--- A comment URL keeps its full target, and its text gets a ` (comment)` suffix.
 --- @param elem pandoc.Str The string element to process
 --- @param current_platform string The current platform name
 --- @param current_base_url string The current base URL
@@ -788,7 +816,10 @@ local function process_issues_and_mrs(elem, current_platform, current_base_url)
     end
   end
 
+  local is_comment = false
   if not number then
+    local url_text
+    url_text, is_comment = split_comment_anchor(text)
     local all_platform_names = get_all_platform_names()
     for _, platform_name in ipairs(all_platform_names) do
       local platform_config = get_platform_config(platform_name)
@@ -802,8 +833,8 @@ local function process_issues_and_mrs(elem, current_platform, current_base_url)
         local url_pattern_pull_requests = url_prefix .. 'pull%-requests' .. url_suffix
         local url_pattern_pull = url_prefix .. 'pulls?' .. url_suffix
 
-        if text:match(url_pattern_issue) then
-          repo, number = text:match(url_pattern_issue)
+        if url_text:match(url_pattern_issue) then
+          repo, number = url_text:match(url_pattern_issue)
           ref_type = 'issue'
           if repo == repository_name then
             short_link = '#' .. number
@@ -814,8 +845,8 @@ local function process_issues_and_mrs(elem, current_platform, current_base_url)
           matched_base_url = platform_base_url
           config = platform_config
           break
-        elseif text:match(url_pattern_mr) then
-          repo, number = text:match(url_pattern_mr)
+        elseif url_text:match(url_pattern_mr) then
+          repo, number = url_text:match(url_pattern_mr)
           ref_type = 'merge_request'
           if repo == repository_name then
             short_link = '!' .. number
@@ -826,8 +857,8 @@ local function process_issues_and_mrs(elem, current_platform, current_base_url)
           matched_base_url = platform_base_url
           config = platform_config
           break
-        elseif text:match(url_pattern_pull_requests) then
-          repo, number = text:match(url_pattern_pull_requests)
+        elseif url_text:match(url_pattern_pull_requests) then
+          repo, number = url_text:match(url_pattern_pull_requests)
           ref_type = 'pull'
           if repo == repository_name then
             short_link = '#' .. number
@@ -838,8 +869,8 @@ local function process_issues_and_mrs(elem, current_platform, current_base_url)
           matched_base_url = platform_base_url
           config = platform_config
           break
-        elseif text:match(url_pattern_pull) then
-          repo, number = text:match(url_pattern_pull)
+        elseif url_text:match(url_pattern_pull) then
+          repo, number = url_text:match(url_pattern_pull)
           ref_type = 'pull'
           if repo == repository_name then
             short_link = '#' .. number
@@ -866,7 +897,11 @@ local function process_issues_and_mrs(elem, current_platform, current_base_url)
     end
 
     if url_format then
-      local uri = matched_base_url .. fill_url_format(url_format, { repo = repo, number = number })
+      local uri = is_comment and text
+          or (matched_base_url .. fill_url_format(url_format, { repo = repo, number = number }))
+      if is_comment then
+        short_link = short_link .. ' (comment)'
+      end
       return create_platform_link(short_link, uri, matched_platform), matched_platform, matched_base_url
     end
   end

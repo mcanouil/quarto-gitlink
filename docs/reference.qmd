@@ -92,7 +92,9 @@ Text inside a code span, and a hash that sits in the middle of a longer token, a
 ## URL processing
 
 `normalize-links` shortens a platform URL used as its own link text, so a bare autolink to an issue reads as `#26` rather than as the whole URL.
-A URL with more text after the number, such as `#issuecomment-123` or `/files`, keeps its full text and target.
+A link to a comment keeps its full target, and its text reads `#26 (comment)`.
+The comment anchors are `issuecomment-`, `discussion_r` and `pullrequestreview-` (GitHub, Gitea, Forgejo), `note_` (GitLab), and `comment-` (Bitbucket).
+A URL with other text after the number, such as `/files`, keeps its full text and target.
 
 `fetch-titles` goes further and uses the page title instead, which needs network access while rendering and is off by default for that reason.
 
