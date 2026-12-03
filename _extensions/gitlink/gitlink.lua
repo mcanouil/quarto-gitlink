@@ -48,6 +48,16 @@ local force_mentions_set = {}
 --- @type boolean Whether to show visible platform badges
 local show_platform_badge = true
 
+--- @type boolean Whether to create a link without a badge or platform label
+local bare_links = false
+
+--- Metadata keys whose references become links.
+--- Writers turn these values into plain text for the `<title>` tag, the
+--- `<meta>` tags and the PDF properties, so a reference in them becomes a link
+--- with no badge and no platform label. Other keys, such as `pagetitle` or a
+--- `url` in an author entry, keep their value as written.
+local LINKED_METADATA_KEYS = { 'title', 'subtitle', 'description', 'abstract' }
+
 --- @type string Badge position: "after" or "before"
 local badge_position = 'after'
 
@@ -254,6 +264,7 @@ local function reset_state()
   base_url = 'https://github.com'
   force_mentions_set = {}
   show_platform_badge = true
+  bare_links = false
   badge_position = 'after'
   badge_background_colour = '#c3c3c3'
   badge_text_colour = nil
@@ -345,9 +356,13 @@ local function create_platform_link(text, uri, platform_name)
     return nil
   end
 
+  local link_content = { pandoc.Str(text --[[@as string]]) }
+  if bare_links then
+    return pandoc.Link(link_content, uri --[[@as string]])
+  end
+
   local platform_label = platforms.get_platform_display_name(platform_name --[[@as string]])
 
-  local link_content = { pandoc.Str(text --[[@as string]]) }
   local link_attr = pandoc.Attr('', {}, {})
 
   if quarto.doc.is_format("html:js") or quarto.doc.is_format("html") then
@@ -1287,6 +1302,29 @@ local function envelope_safe_pass(handlers)
   return handlers
 end
 
+--- Turn element handlers into a pass over the body and `LINKED_METADATA_KEYS`.
+--- An element filter walks every metadata value, so the pass walks the body
+--- and the listed keys itself, and creates bare links in the listed keys.
+--- @param handlers table The element handlers for the pass
+--- @return table The filter table for the pass
+local function document_pass(handlers)
+  return {
+    Pandoc = function(doc)
+      doc.blocks = doc.blocks:walk(handlers)
+      bare_links = true
+      for _, key in ipairs(LINKED_METADATA_KEYS) do
+        local value = doc.meta[key]
+        local kind = pandoc.utils.type(value)
+        if kind == 'Inlines' or kind == 'Blocks' then
+          doc.meta[key] = value:walk(handlers)
+        end
+      end
+      bare_links = false
+      return doc
+    end
+  }
+end
+
 --- Pandoc filter configuration
 --- Defines the order of filter execution:
 --- 1. Get repository information from metadata
@@ -1295,13 +1333,14 @@ end
 --- 4. Process link elements to shorten URLs used as link text
 --- 5. Process string elements for Git hosting patterns
 --- 6. Process citations for Git hosting mentions
+--- Passes 3 to 6 walk the body and `LINKED_METADATA_KEYS` only.
 --- `Meta` stays ungated, so the navbar widget is set up with `enabled: false`
 --- and `widget.enabled: true`. Every other pass runs only when `enabled` is on.
 return check.guard(checker, {
   { Meta = get_repository },
   { Pandoc = get_references },
-  { Plain = process_inlines, Para = process_inlines },
-  envelope_safe_pass({ Link = process_link }),
-  envelope_safe_pass({ Str = process_gitlink_topdown }),
-  envelope_safe_pass({ Cite = process_mentions })
+  document_pass({ Plain = process_inlines, Para = process_inlines }),
+  document_pass(envelope_safe_pass({ Link = process_link })),
+  document_pass(envelope_safe_pass({ Str = process_gitlink_topdown })),
+  document_pass(envelope_safe_pass({ Cite = process_mentions }))
 }, { ungated = { 'Meta' } })
