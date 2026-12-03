@@ -64,6 +64,8 @@ expect_in "Comment: GitLab note is shortened" "${comments}" 'href="https://gitla
 expect_in "Comment: Bitbucket comment is shortened" "${comments}" 'href="https://bitbucket.org/owner/repo/pull-requests/6#comment-99" title="Bitbucket">owner/repo#6 (comment)</a>'
 expect_not_in "Comment: another anchor is not shortened" "${comments}" "href=\"${repo}/issues/2"
 
+expect_in "Comment: a short reference that looks like an anchor links to the issue" "custom-anchor.html" 'href="https://noteforge.example.org/other/proj/issues/5"'
+
 if [[ "${failures}" -gt 0 ]]; then
 	printf '\n%d check(s) failed.\n' "${failures}" >&2
 	exit 1

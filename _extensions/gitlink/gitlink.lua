@@ -816,8 +816,10 @@ local function process_issues_and_mrs(elem, current_platform, current_base_url)
     end
   end
 
-  local url_text, is_comment = split_comment_anchor(text)
+  local is_comment = false
   if not number then
+    local url_text
+    url_text, is_comment = split_comment_anchor(text)
     local all_platform_names = get_all_platform_names()
     for _, platform_name in ipairs(all_platform_names) do
       local platform_config = get_platform_config(platform_name)
