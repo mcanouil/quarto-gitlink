@@ -12,7 +12,7 @@
 - fix: A `%` in a `mentions` entry or in a repository URL no longer stops the render. The link keeps the `%` as written. (#112)
 - fix: A `custom-platforms-file` now adds to the built-in platforms, and one that cannot be read no longer turns them off. (#111)
 - fix: An issue or pull request URL with more after the number, such as `/files` or an anchor that is not a comment, is no longer cut down to the issue or pull request. With `normalize-links: false`, a URL in parentheses is now left as written too. (#110)
-- fix: A reference in `title`, `subtitle`, `description` or `abstract` now becomes a link without a badge, and other metadata keys stay as written. The badge text used to leak into the page `<title>`, the `<meta>` tags and the PDF properties.
+- fix: A reference in `title`, `subtitle`, `description` or `abstract` now becomes a link without a badge, and other metadata keys stay as written. The badge text used to leak into the page `<title>`, the `<meta>` tags and the PDF properties. (#120)
 
 ## 1.15.0 (2026-12-02)
 
