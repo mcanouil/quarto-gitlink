@@ -68,6 +68,10 @@ extensions:
 
 Set `show-platform-badge: false` for links alone.
 
+A reference in `title`, `subtitle`, `description` or `abstract` becomes a link with no badge and no platform label.
+Quarto also copies these values as plain text into the page title, the `<meta>` tags and the PDF properties.
+The filter does not change other metadata keys.
+
 ## The widget
 
 The widget in this site's sidebar is drawn by this extension:

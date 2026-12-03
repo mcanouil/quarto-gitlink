@@ -1302,6 +1302,8 @@ local function envelope_safe_pass(handlers)
 end
 
 --- Turn element handlers into a pass over the body and `LINKED_METADATA_KEYS`.
+--- An `Inlines` value is walked inside a `Plain` block, so that the Bitbucket
+--- multi-word pass, which handles `Plain` and `Para`, reaches it.
 --- @param handlers table The element handlers for the pass
 --- @return table The filter table for the pass
 local function document_pass(handlers)
@@ -1312,7 +1314,9 @@ local function document_pass(handlers)
       for _, key in ipairs(LINKED_METADATA_KEYS) do
         local value = doc.meta[key]
         local kind = pandoc.utils.type(value)
-        if kind == 'Inlines' or kind == 'Blocks' then
+        if kind == 'Inlines' then
+          doc.meta[key] = pandoc.Blocks({ pandoc.Plain(value) }):walk(handlers)[1].content
+        elseif kind == 'Blocks' then
           doc.meta[key] = value:walk(handlers)
         end
       end
