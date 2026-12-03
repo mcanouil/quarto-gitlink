@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Render the URL test site and check how issue and pull request URLs are
-# shortened: a URL with a suffix after the number keeps its full target, and
-# `normalize-links: false` leaves every URL alone.
+# shortened: a comment URL reads `#N (comment)` and links to the comment, a URL
+# with any other suffix after the number keeps its full text and target, a
+# custom short reference that ends like a comment anchor links to the issue,
+# and `normalize-links: false` leaves every URL alone.
 set -euo pipefail
 
 site_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
