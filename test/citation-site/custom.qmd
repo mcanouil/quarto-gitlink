@@ -14,6 +14,8 @@ Ticket PROJ-42.
 
 Short ticket JIRA-12.
 
+Repeated digit ticket DUP-55.
+
 Revision rev:1a2b3c4d.
 
 Issue #7, request !8, commit 1a2b3c4d5e, cross other/proj#9.
