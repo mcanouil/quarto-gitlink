@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.16.0 (2026-12-03)
+
 ### New Features
 
 - feat: A URL to an issue or pull request comment is shortened to `#123 (comment)`, and the link keeps the comment as its target. (#12)
