@@ -795,10 +795,12 @@ local function process_issues_and_mrs(elem, current_platform, current_base_url)
       if platform_config then
         local platform_base_url = platform_config.base_url
         local escaped_platform_url = str.escape_pattern(platform_base_url)
-        local url_pattern_issue = '^' .. escaped_platform_url .. '/([^/]+/[^/]+)/%-?/?issues?/(%d+)/?$'
-        local url_pattern_mr = '^' .. escaped_platform_url .. '/([^/]+/[^/]+)/%-?/?merge[_%-]requests/(%d+)/?$'
-        local url_pattern_pull_requests = '^' .. escaped_platform_url .. '/([^/]+/[^/]+)/%-?/?pull%-requests/(%d+)/?$'
-        local url_pattern_pull = '^' .. escaped_platform_url .. '/([^/]+/[^/]+)/%-?/?pulls?/(%d+)/?$'
+        local url_prefix = '^' .. escaped_platform_url .. '/([^/]+/[^/]+)/%-?/?'
+        local url_suffix = '/(%d+)/?$'
+        local url_pattern_issue = url_prefix .. 'issues?' .. url_suffix
+        local url_pattern_mr = url_prefix .. 'merge[_%-]requests' .. url_suffix
+        local url_pattern_pull_requests = url_prefix .. 'pull%-requests' .. url_suffix
+        local url_pattern_pull = url_prefix .. 'pulls?' .. url_suffix
 
         if text:match(url_pattern_issue) then
           repo, number = text:match(url_pattern_issue)
