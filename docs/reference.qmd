@@ -151,10 +151,23 @@ extensions:
 
 An entry a platform defines no path for is left out, whatever it is set to.
 
-It replaces any navbar item, sidebar tool, or sidebar entry whose `href` is `#gitlink-widget`, which is how it reaches the sidebar of this site.
+It replaces any navbar item, sidebar tool, or sidebar entry whose `href` ends with `#gitlink-widget`, which is how it reaches the sidebar of this site.
+Use the repository URL followed by `#gitlink-widget` as the `href`:
+
+```yaml
+website:
+  navbar:
+    tools:
+      - icon: github
+        text: "GitHub"
+        href: "https://github.com/owner/repo#gitlink-widget"
+```
+
+If JavaScript is off or the widget script does not load, the item stays a link to the repository.
+A bare `#gitlink-widget` also works, but without JavaScript it links to the current page.
 
 If the filter finds no repository, it does not add the widget.
-It shows a warning only when the website or book navigation has a `#gitlink-widget` item.
+It shows a warning only when the website or book navigation has an item whose `href` ends with `#gitlink-widget`.
 
 Star and fork counts are fetched by the browser, so the widget is HTML only.
 The menu also shows each count next to "Add a Star" and "Create a Fork".

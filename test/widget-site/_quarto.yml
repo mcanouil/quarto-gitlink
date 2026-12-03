@@ -24,6 +24,10 @@ website:
       - text: "GitHub"
         href: "#gitlink-widget"
         aria-label: "GitHub"
+    tools:
+      - icon: github
+        text: "GitHub fallback"
+        href: "https://github.com/mcanouil/quarto-gitlink#gitlink-widget"
     search: true
 
 format:
