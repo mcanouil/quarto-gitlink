@@ -57,6 +57,15 @@ expect_in "On: URL with a trailing slash is shortened" "${on}" "href=\"${repo}/p
 expect_in "On: plain issue URL is shortened" "${on}" "href=\"${repo}/issues/1867\" title=\"GitHub\">#1867</a>"
 expect_in "On: plain pull request URL in parentheses is shortened" "${on}" "href=\"${repo}/pull/1868\" title=\"GitHub\">#1868</a>"
 
+comments="comments.html"
+expect_in "Comment: issue comment is shortened and keeps its target" "${comments}" "href=\"${repo}/issues/10291#issuecomment-2227353027\" title=\"GitHub\">#10291 (comment)</a>"
+expect_in "Comment: review in another repository names the repository" "${comments}" 'href="https://github.com/other/repo/pull/5#pullrequestreview-9" title="GitHub">other/repo#5 (comment)</a>'
+expect_in "Comment: review comment autolink is shortened" "${comments}" "href=\"${repo}/pull/1865#discussion_r1\" title=\"GitHub\">#1865 (comment)</a>"
+expect_in "Comment: comment in parentheses is shortened" "${comments}" "(<span><a href=\"${repo}/pull/1863#issuecomment-1215452392\" title=\"GitHub\">#1863 (comment)</a>"
+expect_in "Comment: GitLab note is shortened" "${comments}" 'href="https://gitlab.com/owner/proj/-/merge_requests/4#note_42" title="GitLab">owner/proj!4 (comment)</a>'
+expect_in "Comment: Bitbucket comment is shortened" "${comments}" 'href="https://bitbucket.org/owner/repo/pull-requests/6#comment-99" title="Bitbucket">owner/repo#6 (comment)</a>'
+expect_not_in "Comment: another anchor is not shortened" "${comments}" "href=\"${repo}/issues/2"
+
 if [[ "${failures}" -gt 0 ]]; then
 	printf '\n%d check(s) failed.\n' "${failures}" >&2
 	exit 1

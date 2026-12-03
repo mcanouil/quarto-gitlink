@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### New Features
+
+- feat: A URL to an issue or pull request comment is shortened to `#123 (comment)`, and the link keeps the comment as its target. (#12)
+
 ### Bug Fixes
 
 - fix: The check of a custom platforms file now rejects a pattern with a stray bracket, an unclosed set, a trailing `%` or a back-reference to a missing capture. Such a pattern used to pass the check and then stop the render. (#113)
