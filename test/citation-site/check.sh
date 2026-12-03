@@ -143,6 +143,10 @@ expect_log "Schema: issue pattern with a back-reference to an open capture is re
 expect_not_in "Schema: invalid user patterns give no mention link" "bad-user.html" 'href="https://forge.example.org/alice"'
 expect_not_in "Schema: invalid user patterns do not fall back to GitHub links" "bad-user.html" 'href="https://github.com/alice"'
 expect_log "Schema: platform from a rejected file is reported as unsupported" "Unsupported platform: 'listuser'"
+expect_log "Missing file: the load failure is reported" "Failed to load custom platforms from 'does-not-exist.yml'"
+expect_not_log "Missing file: the built-in platform is still supported" "Unsupported platform: 'github'"
+expect_in "Missing file: issue links with the built-in platform" "missing-platforms.html" 'href="https://github.com/quarto-dev/quarto-cli/issues/1863"'
+expect_in "Missing file: mention links with the built-in platform" "missing-platforms.html" 'href="https://github.com/cderv"'
 
 typ_root="typst-root.typ"
 expect_in "Typst, path from the project root: citation stays a citation" "${typ_root}" "@canouil_nacho_2020"

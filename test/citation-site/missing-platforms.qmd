@@ -1,0 +1,11 @@
+---
+title: "Missing custom platforms file"
+format: html
+extensions:
+  gitlink:
+    platform: github
+    repository-name: quarto-dev/quarto-cli
+    custom-platforms-file: does-not-exist.yml
+---
+
+Issue #1863 and @cderv.

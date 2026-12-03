@@ -105,7 +105,7 @@ function platforms_module.initialise(yaml_path)
   local loaded_configs = load_platforms(yaml_path)
 
   if not loaded_configs then
-    if not platform_configs then
+    if not platform_configs and not yaml_path then
       platform_configs = {}
     end
     local msg = yaml_path and ('Failed to load platforms from ' .. yaml_path) or 'Failed to load built-in platforms'
