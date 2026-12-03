@@ -1,6 +1,7 @@
 ---
 title: "About #1"
 subtitle: "Follow-up to #1"
+author: "Owner of #1"
 description: "A description that holds a reference to #1, which Quarto puts in a meta tag."
 about:
   template: jolla

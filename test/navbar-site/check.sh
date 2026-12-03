@@ -62,6 +62,8 @@ expect_present "subtitle reference is a link without a badge" "${about}" \
 expect_present "title tag stays plain" "${about}" \
 	'<title>About #1 – Gitlink Navbar Test</title>'
 expect_absent "no badge text in a metadata value" "${about}" '#1GitHub'
+expect_present "author outside the linked keys stays as written" "${about}" \
+	'<p>Owner of #1 </p>'
 expect_present "Bitbucket multi-word reference in the title" "${bitbucket}" \
 	'<h1 class="title">Fixes <a href="https://bitbucket.org/owner/repo/issues/1">issue #1</a></h1>'
 expect_absent "no link text used as a target" "${index}" 'href="@'
