@@ -64,6 +64,11 @@ expect_not_in "HTML: mixed citation is not a link" "${html}" 'href="https://gith
 expect_in "HTML: mixed citation stays a citation" "${html}" 'mixeduser?'
 expect_in "HTML: fork commit from a hyphenated user is a link" "${html}" 'href="https://github.com/jane-doe/quarto-gitlink/commit/1a2b3c4d"'
 
+percent="percent.html"
+expect_in "Percent: mention listed in mentions is a link" "${percent}" 'href="https://github.com/team%dev"'
+expect_in "Percent: issue URL in an encoded repository is a link" "${percent}" 'href="https://github.com/my%25org/repo/issues/5"'
+expect_in "Percent: commit URL in an encoded repository is a link" "${percent}" 'href="https://github.com/my%25org/repo/commit/1a2b3c4d5e"'
+
 tex="sub/index.tex"
 expect_in "LaTeX: citation with an underscore stays a citation" "${tex}" "Canouil et al., 2020"
 expect_not_in "LaTeX: citation is not turned into a user link" "${tex}" '{https://github.com/canouil}'

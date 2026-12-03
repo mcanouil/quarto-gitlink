@@ -1,0 +1,14 @@
+---
+title: "Percent sign in a reference"
+format: html
+extensions:
+  gitlink:
+    mentions:
+      - team%dev
+---
+
+Ping @team%dev.
+
+Issue https://github.com/my%25org/repo/issues/5.
+
+Commit https://github.com/my%25org/repo/commit/1a2b3c4d5e.
