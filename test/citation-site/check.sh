@@ -92,6 +92,7 @@ expect_in "Custom: anchored pattern still links" "${custom}" 'href="https://forg
 expect_not_in "Custom: anchored pattern rejects a partial id" "${custom}" 'href="https://forge.example.org/alice_x"'
 expect_in "Custom: custom issue pattern links" "${custom}" 'href="https://forge.example.org/owner/repo/issues/42"'
 expect_in "Custom: capture made only of escapes links" "${custom}" 'href="https://forge.example.org/owner/repo/issues/12"'
+expect_in "Custom: pattern with a back-reference to a closed capture links" "${custom}" 'href="https://forge.example.org/owner/repo/issues/5"'
 expect_in "Custom: custom commit pattern links" "${custom}" 'href="https://forge.example.org/owner/repo/commit/1a2b3c4d"'
 expect_in "Custom: built-in issue form still links" "${custom}" 'href="https://forge.example.org/owner/repo/issues/7"'
 expect_in "Custom: built-in merge request form still links" "${custom}" 'href="https://forge.example.org/owner/repo/merge_requests/8"'
@@ -126,6 +127,14 @@ if [[ "$(grep -cF -- 'User pattern must have exactly one capture group' <<<"${re
 else
 	report "FAIL" "Schema: user patterns with no capture, a position capture, or two captures are rejected"
 fi
+expect_log "Schema: issue pattern with an unmatched closing bracket is rejected" 'Invalid Lua regex in issue[1]: invalid pattern capture'
+expect_log "Schema: issue pattern with an unclosed capture is rejected" 'Invalid Lua regex in issue[2]: unfinished capture'
+expect_log "Schema: issue pattern ending with % is rejected" "Invalid Lua regex in issue[3]: malformed pattern (ends with '%')"
+expect_log "Schema: issue pattern with an unclosed set is rejected" "Invalid Lua regex in issue[4]: malformed pattern (missing ']')"
+expect_log "Schema: issue pattern with a short %b is rejected" "Invalid Lua regex in issue[5]: malformed pattern (missing arguments to '%b')"
+expect_log "Schema: issue pattern with %f and no set is rejected" "Invalid Lua regex in issue[6]: missing '[' after '%f' in pattern"
+expect_log "Schema: issue pattern with a back-reference to a missing capture is rejected" 'Invalid Lua regex in issue[7]: invalid capture index %2'
+expect_log "Schema: issue pattern with a back-reference to an open capture is rejected" 'Invalid Lua regex in issue[8]: invalid capture index %1'
 expect_not_in "Schema: invalid user patterns give no mention link" "bad-user.html" 'href="https://forge.example.org/alice"'
 expect_not_in "Schema: invalid user patterns do not fall back to GitHub links" "bad-user.html" 'href="https://github.com/alice"'
 expect_log "Schema: platform from a rejected file is reported as unsupported" "Unsupported platform: 'listuser'"
