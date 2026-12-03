@@ -2,7 +2,10 @@
 
 ## Unreleased
 
+### Bug Fixes
+
 - fix: The check of a custom platforms file now rejects a pattern with a stray bracket, an unclosed set, a trailing `%` or a back-reference to a missing capture. Such a pattern used to pass the check and then stop the render. (#113)
+- fix: A `%` in a `mentions` entry or in a repository URL no longer stops the render. The link keeps the `%` as written. (#112)
 
 ## 1.15.0 (2026-12-02)
 

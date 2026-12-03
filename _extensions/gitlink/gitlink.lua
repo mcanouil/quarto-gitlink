@@ -315,6 +315,19 @@ local function parse_repo_url(url)
   return nil, nil, nil
 end
 
+--- Replace each `{key}` placeholder in a URL format with its value.
+--- The values are inserted as is, so a `%` in a value stays a literal `%`.
+--- @param url_format string The URL format, e.g. `/{repo}/issues/{number}`
+--- @param values table<string, string> The value for each placeholder name
+--- @return string The URL format with its placeholders replaced
+local function fill_url_format(url_format, values)
+  local result = url_format
+  for key, value in pairs(values) do
+    result = result:gsub('{' .. key .. '}', function() return value end)
+  end
+  return result
+end
+
 --- Create a link with platform label
 --- @param text string|nil The link text
 --- @param uri string|nil The URI
@@ -650,7 +663,7 @@ end
 --- @param username string The username
 --- @return pandoc.Inlines The prefix, the mention link, and the suffix
 local function mention_inlines(config, citation, username)
-  local uri = base_url .. config.url_formats.user:gsub('{username}', username)
+  local uri = base_url .. fill_url_format(config.url_formats.user, { username = username })
   local inlines = pandoc.Inlines({})
   if #citation.prefix > 0 then
     inlines:extend(citation.prefix)
@@ -855,7 +868,7 @@ local function process_issues_and_mrs(elem, current_platform, current_base_url)
     end
 
     if url_format then
-      local uri = matched_base_url .. url_format:gsub("{repo}", repo):gsub("{number}", number)
+      local uri = matched_base_url .. fill_url_format(url_format, { repo = repo, number = number })
       return create_platform_link(short_link, uri, matched_platform), matched_platform, matched_base_url
     end
   end
@@ -887,7 +900,7 @@ local function process_users(elem, current_platform)
       local username = path and match_username(platform_config, '@' .. path)
       if username then
         local url_format = platform_config.url_formats.user
-        local uri = platform_base_url .. url_format:gsub('{username}', username)
+        local uri = platform_base_url .. fill_url_format(url_format, { username = username })
         return create_platform_link('@' .. username, uri, platform_name), platform_name, platform_base_url
       end
     end
@@ -950,7 +963,7 @@ local function process_commits(elem, current_platform, current_base_url)
       and commit_sha:len() >= COMMIT_SHA_MIN_LENGTH
       and commit_sha:len() <= COMMIT_SHA_FULL_LENGTH then
     local url_format = config.url_formats.commit
-    local uri = matched_base_url .. url_format:gsub("{repo}", repo):gsub("{sha}", commit_sha)
+    local uri = matched_base_url .. fill_url_format(url_format, { repo = repo, sha = commit_sha })
     return create_platform_link(short_link, uri, matched_platform), matched_platform, matched_base_url
   end
 
