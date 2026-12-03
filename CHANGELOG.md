@@ -16,7 +16,7 @@
 
 ### Documentation
 
-- docs: Recommend the repository URL followed by `#gitlink-widget` as the widget placeholder, so the link still leads to the repository when JavaScript does not run.
+- docs: Recommend the repository URL followed by `#gitlink-widget` as the widget placeholder, so the link still leads to the repository when JavaScript does not run. (#121)
 
 ## 1.15.0 (2026-12-02)
 
