@@ -321,11 +321,7 @@ end
 --- @param values table<string, string> The value for each placeholder name
 --- @return string The URL format with its placeholders replaced
 local function fill_url_format(url_format, values)
-  local result = url_format
-  for key, value in pairs(values) do
-    result = result:gsub('{' .. key .. '}', function() return value end)
-  end
-  return result
+  return (url_format:gsub('{(%w+)}', values))
 end
 
 --- Create a link with platform label
