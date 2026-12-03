@@ -1,0 +1,11 @@
+---
+title: "Custom platforms file with a built-in platform"
+format: html
+extensions:
+  gitlink:
+    platform: github
+    repository-name: quarto-dev/quarto-cli
+    custom-platforms-file: custom-platforms.yml
+---
+
+Issue #1863 and @cderv.
