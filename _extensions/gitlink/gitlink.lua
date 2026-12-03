@@ -816,10 +816,8 @@ local function process_issues_and_mrs(elem, current_platform, current_base_url)
     end
   end
 
-  local is_comment = false
+  local url_text, is_comment = split_comment_anchor(text)
   if not number then
-    local url_text
-    url_text, is_comment = split_comment_anchor(text)
     local all_platform_names = get_all_platform_names()
     for _, platform_name in ipairs(all_platform_names) do
       local platform_config = get_platform_config(platform_name)
@@ -897,9 +895,9 @@ local function process_issues_and_mrs(elem, current_platform, current_base_url)
     end
 
     if url_format then
-      local uri = matched_base_url .. fill_url_format(url_format, { repo = repo, number = number })
+      local uri = is_comment and text
+          or (matched_base_url .. fill_url_format(url_format, { repo = repo, number = number }))
       if is_comment then
-        uri = text
         short_link = short_link .. ' (comment)'
       end
       return create_platform_link(short_link, uri, matched_platform), matched_platform, matched_base_url
