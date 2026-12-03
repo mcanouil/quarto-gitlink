@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Render the URL test site and check how issue and pull request URLs are
+# shortened: a URL with a suffix after the number keeps its full target, and
+# `normalize-links: false` leaves every URL alone.
+set -euo pipefail
+
+site_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+render_log="$(quarto render "${site_dir}" 2>&1)" || {
+	printf '%s\n' "${render_log}" >&2
+	exit 1
+}
+
+failures=0
+
+report() {
+	local status="${1}" label="${2}"
+	printf '%-4s %s\n' "${status}" "${label}"
+	if [[ "${status}" == "FAIL" ]]; then
+		failures=$((failures + 1))
+	fi
+}
+
+expect_in() {
+	local label="${1}" file="${site_dir}/${2}" text="${3}"
+	if [[ -f "${file}" ]] && grep -qF -- "${text}" "${file}"; then
+		report "ok" "${label}"
+	else
+		report "FAIL" "${label}"
+	fi
+}
+
+expect_not_in() {
+	local label="${1}" file="${site_dir}/${2}" text="${3}"
+	if [[ -f "${file}" ]] && ! grep -qF -- "${text}" "${file}"; then
+		report "ok" "${label}"
+	else
+		report "FAIL" "${label}"
+	fi
+}
+
+repo="https://github.com/quarto-dev/quarto-cli"
+
+off="normalize-off.html"
+expect_not_in "Off: no URL is shortened" "${off}" 'title="GitHub"'
+expect_in "Off: URL in parentheses keeps its text" "${off}" "Text (${repo}/pull/1863#issuecomment-1215452392)"
+expect_in "Off: URL attached to a parenthesis keeps its text" "${off}" "Text(${repo}/issues/1864)"
+
+on="normalize-on.html"
+expect_not_in "On: bare URL with a fragment is not cut to the pull request" "${on}" "href=\"${repo}/pull/1863\""
+expect_in "On: bare URL with a fragment keeps its target" "${on}" "${repo}/pull/1863#issuecomment-1215452392"
+expect_not_in "On: URL with a fragment in parentheses is not cut to the issue" "${on}" "href=\"${repo}/issues/1864\""
+expect_not_in "On: autolink with a fragment is not cut to the pull request" "${on}" "href=\"${repo}/pull/1865\""
+expect_in "On: autolink with a fragment keeps its target" "${on}" "href=\"${repo}/pull/1865#discussion_r1\""
+expect_not_in "On: files tab URL is not cut to the pull request" "${on}" "href=\"${repo}/pull/1866\""
+expect_in "On: files tab URL keeps its target" "${on}" "href=\"${repo}/pull/1866/files\""
+expect_in "On: URL with a trailing slash is shortened" "${on}" "href=\"${repo}/pull/12870\" title=\"GitHub\">#12870</a>"
+expect_in "On: plain issue URL is shortened" "${on}" "href=\"${repo}/issues/1867\" title=\"GitHub\">#1867</a>"
+expect_in "On: plain pull request URL in parentheses is shortened" "${on}" "href=\"${repo}/pull/1868\" title=\"GitHub\">#1868</a>"
+
+if [[ "${failures}" -gt 0 ]]; then
+	printf '\n%d check(s) failed.\n' "${failures}" >&2
+	exit 1
+fi
+
+printf '\nAll checks passed.\n'

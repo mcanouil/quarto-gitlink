@@ -1,0 +1,17 @@
+---
+title: "normalize-links true"
+---
+
+Fragment bare: https://github.com/quarto-dev/quarto-cli/pull/1863#issuecomment-1215452392
+
+Fragment in parentheses: Text (https://github.com/quarto-dev/quarto-cli/issues/1864#issuecomment-1)
+
+Fragment autolink: <https://github.com/quarto-dev/quarto-cli/pull/1865#discussion_r1>
+
+Files tab: <https://github.com/quarto-dev/quarto-cli/pull/1866/files>
+
+Trailing slash: https://github.com/quarto-dev/quarto-cli/pull/12870/
+
+Plain issue: https://github.com/quarto-dev/quarto-cli/issues/1867.
+
+Plain pull in parentheses: (https://github.com/quarto-dev/quarto-cli/pull/1868)

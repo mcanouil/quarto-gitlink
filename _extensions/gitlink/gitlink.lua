@@ -795,10 +795,10 @@ local function process_issues_and_mrs(elem, current_platform, current_base_url)
       if platform_config then
         local platform_base_url = platform_config.base_url
         local escaped_platform_url = str.escape_pattern(platform_base_url)
-        local url_pattern_issue = '^' .. escaped_platform_url .. '/([^/]+/[^/]+)/%-?/?issues?/(%d+)'
-        local url_pattern_mr = '^' .. escaped_platform_url .. '/([^/]+/[^/]+)/%-?/?merge[_%-]requests/(%d+)'
-        local url_pattern_pull_requests = '^' .. escaped_platform_url .. '/([^/]+/[^/]+)/%-?/?pull%-requests/(%d+)'
-        local url_pattern_pull = '^' .. escaped_platform_url .. '/([^/]+/[^/]+)/%-?/?pulls?/(%d+)'
+        local url_pattern_issue = '^' .. escaped_platform_url .. '/([^/]+/[^/]+)/%-?/?issues?/(%d+)/?$'
+        local url_pattern_mr = '^' .. escaped_platform_url .. '/([^/]+/[^/]+)/%-?/?merge[_%-]requests/(%d+)/?$'
+        local url_pattern_pull_requests = '^' .. escaped_platform_url .. '/([^/]+/[^/]+)/%-?/?pull%-requests/(%d+)/?$'
+        local url_pattern_pull = '^' .. escaped_platform_url .. '/([^/]+/[^/]+)/%-?/?pulls?/(%d+)/?$'
 
         if text:match(url_pattern_issue) then
           repo, number = text:match(url_pattern_issue)
@@ -1030,14 +1030,12 @@ local function process_gitlink(elem)
   if not platform or not base_url or str.is_empty(platform) then
     return elem
   end
-  -- When link normalisation is disabled, leave bare URL tokens alone.
+  -- When link normalisation is disabled, leave every token that holds a URL
+  -- alone, wherever the URL starts, e.g. `(https://...)`.
   -- Pandoc represents the visible text of an autolink as a Str inside the
-  -- Link element, so skipping URL-shaped tokens preserves the URL text.
-  if not normalize_links then
-    local t = elem.text
-    if t and (t:sub(1, 7) == 'http://' or t:sub(1, 8) == 'https://') then
-      return elem
-    end
+  -- Link element, so skipping these tokens preserves the URL text.
+  if not normalize_links and elem.text:find('https?://') then
+    return elem
   end
 
   -- Fast path: match the raw text directly, including bare comma-separated
