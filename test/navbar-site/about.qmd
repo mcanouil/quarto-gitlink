@@ -1,5 +1,11 @@
 ---
-title: "About"
+title: "About #1"
+subtitle: "Follow-up to #1"
+author: "Owner of #1"
+abstract: |
+  An abstract that closes #1.
+
+  A second paragraph keeps the abstract as blocks.
 description: "A description that holds a reference to #1, which Quarto puts in a meta tag."
 about:
   template: jolla
@@ -16,7 +22,7 @@ The `<meta property="og:description">` content must keep the plain text `#1`, wi
 The link under the title must keep `https://github.com/mcanouil` as its target.
 Quarto never substitutes an `about` link target, because it registers the target under one key and reads it back under another, so this one guards against a future change rather than a past defect.
 
-The `<meta name="description">` tag is a separate case that this test does not cover.
-Pandoc builds it from the document metadata, not from an inline snippet, so it still takes the badge text.
+The `<meta name="description">` tag and the `<title>` tag come from the document metadata, not from an inline snippet.
+Pandoc turns the metadata values into plain text, so a reference in the subtitle becomes a link without a badge.
 
 Body text still converts, so #1 is a link here.

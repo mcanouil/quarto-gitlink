@@ -1,0 +1,11 @@
+---
+title: "Fixes issue #1"
+extensions:
+  gitlink:
+    platform: bitbucket
+    repository-name: owner/repo
+---
+
+The Bitbucket multi-word form links the whole `issue #1` in the title as well as in the body.
+
+Fixes issue #1.
