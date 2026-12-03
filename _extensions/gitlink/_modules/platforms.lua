@@ -94,6 +94,7 @@ end
 
 --- Initialise platform configurations
 --- Loads platforms from YAML and validates them
+--- A custom file is loaded after the built-in platforms and adds to them
 --- @param yaml_path string|nil Optional path to custom YAML file
 --- @return boolean, string|nil True if initialisation was successful, error message if failed
 --- @usage local ok, err = platforms_module.initialise('custom-platforms.yml')
@@ -102,10 +103,17 @@ function platforms_module.initialise(yaml_path)
     return true, nil
   end
 
+  if yaml_path and not platform_configs then
+    local ok, err = platforms_module.initialise()
+    if not ok then
+      return false, err
+    end
+  end
+
   local loaded_configs = load_platforms(yaml_path)
 
   if not loaded_configs then
-    if not platform_configs and not yaml_path then
+    if not platform_configs then
       platform_configs = {}
     end
     local msg = yaml_path and ('Failed to load platforms from ' .. yaml_path) or 'Failed to load built-in platforms'
@@ -132,7 +140,7 @@ function platforms_module.initialise(yaml_path)
     return false, msg
   end
 
-  if platform_configs and yaml_path then
+  if yaml_path then
     for name, config in pairs(loaded_configs) do
       custom_platforms[name] = config
       validation_results[name] = validation_results_all[name]

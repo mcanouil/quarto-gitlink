@@ -6,7 +6,7 @@
 
 - fix: The check of a custom platforms file now rejects a pattern with a stray bracket, an unclosed set, a trailing `%` or a back-reference to a missing capture. Such a pattern used to pass the check and then stop the render. (#113)
 - fix: A `%` in a `mentions` entry or in a repository URL no longer stops the render. The link keeps the `%` as written. (#112)
-- fix: A `custom-platforms-file` that cannot be read no longer turns off the built-in platforms. The render now uses the built-in platforms, as the error message says. (#111)
+- fix: A `custom-platforms-file` now adds to the built-in platforms, and one that cannot be read no longer turns them off. (#111)
 
 ## 1.15.0 (2026-12-02)
 
