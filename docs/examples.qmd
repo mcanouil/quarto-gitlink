@@ -88,7 +88,8 @@ extensions:
           icon: discussion
 ```
 
-It replaces any navbar item, sidebar tool, or sidebar entry whose `href` is `#gitlink-widget`, which is how it reaches the sidebar rather than the navbar here.
+It replaces any navbar item, sidebar tool, or sidebar entry whose `href` ends with `#gitlink-widget`, which is how it reaches the sidebar rather than the navbar here.
+This site uses `https://github.com/mcanouil/quarto-gitlink#gitlink-widget`, so the item still links to the repository without JavaScript.
 
 Star and fork counts are fetched by the browser as the page loads.
 

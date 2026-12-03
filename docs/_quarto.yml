@@ -38,8 +38,8 @@ website:
     type: textbox
   # Book-like layout: a docked sidebar carries the navigation and the search,
   # and there is no navbar. The gitlink widget replaces the sidebar tool
-  # pointing at #gitlink-widget, and atelier themes the docked sidebar from the
-  # same tokens as the navbar it replaces.
+  # whose href ends with #gitlink-widget, and atelier themes the docked
+  # sidebar from the same tokens as the navbar it replaces.
   navbar: false
   sidebar:
     # `background` and `foreground` are left out: atelier repaints a docked
@@ -50,7 +50,7 @@ website:
     align: center
     collapse-level: 2
     tools:
-      - href: "#gitlink-widget"
+      - href: "https://github.com/mcanouil/quarto-gitlink#gitlink-widget"
         text: "GitHub"
         icon: github
     # Plain labels, no icons: Quarto expands no shortcode in a sidebar item's

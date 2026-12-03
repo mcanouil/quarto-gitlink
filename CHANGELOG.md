@@ -14,6 +14,10 @@
 - fix: An issue or pull request URL with more after the number, such as `/files` or an anchor that is not a comment, is no longer cut down to the issue or pull request. With `normalize-links: false`, a URL in parentheses is now left as written too. (#110)
 - fix: A reference in `title`, `subtitle`, `description` or `abstract` now becomes a link without a badge, and other metadata keys stay as written. The badge text used to leak into the page `<title>`, the `<meta>` tags and the PDF properties. (#120)
 
+### Documentation
+
+- docs: Recommend the repository URL followed by `#gitlink-widget` as the widget placeholder, so the link still leads to the repository when JavaScript does not run.
+
 ## 1.15.0 (2026-12-02)
 
 - feat: Add the `enabled` switch to the filter. A page with `enabled: false` keeps every reference as written, and `widget.enabled: true` still sets up the widget.
