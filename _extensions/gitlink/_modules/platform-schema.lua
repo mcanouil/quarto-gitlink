@@ -106,12 +106,94 @@ local function is_array(val)
   return true
 end
 
+--- Find the end of a character set that starts at an opening bracket.
+--- Follows the rules of Lua: a `]` just after `[` or `[^` is a literal character.
+--- @param pattern string The Lua pattern
+--- @param open integer The position of the opening bracket
+--- @return integer|nil The position of the closing bracket, or nil if the set is not closed
+local function find_set_end(pattern, open)
+  local i = open + 1
+  if pattern:sub(i, i) == '^' then
+    i = i + 1
+  end
+  repeat
+    if i > #pattern then
+      return nil
+    end
+    if pattern:sub(i, i) == '%' then
+      i = i + 1
+    end
+    i = i + 1
+  until pattern:sub(i, i) == ']'
+  return i
+end
+
+--- Check the structure of a whole Lua pattern.
+--- Lua reports a malformed pattern only when a match reaches the bad part, so a test match can miss it.
+--- The error messages are the ones that Lua gives.
+--- @param pattern string The Lua pattern
+--- @return boolean, string|nil Whether valid, and error message if invalid
+local function check_pattern_structure(pattern)
+  local depth = 0
+  local i = 1
+  while i <= #pattern do
+    local char = pattern:sub(i, i)
+    if char == '%' then
+      local class = pattern:sub(i + 1, i + 1)
+      if class == '' then
+        return false, "malformed pattern (ends with '%')"
+      elseif class == 'b' then
+        if i + 3 > #pattern then
+          return false, "malformed pattern (missing arguments to '%b')"
+        end
+        i = i + 4
+      elseif class == 'f' then
+        if pattern:sub(i + 2, i + 2) ~= '[' then
+          return false, "missing '[' after '%f' in pattern"
+        end
+        local set_end = find_set_end(pattern, i + 2)
+        if not set_end then
+          return false, "malformed pattern (missing ']')"
+        end
+        i = set_end + 1
+      else
+        i = i + 2
+      end
+    elseif char == '[' then
+      local set_end = find_set_end(pattern, i)
+      if not set_end then
+        return false, "malformed pattern (missing ']')"
+      end
+      i = set_end + 1
+    else
+      if char == '(' then
+        depth = depth + 1
+      elseif char == ')' then
+        depth = depth - 1
+        if depth < 0 then
+          return false, 'invalid pattern capture'
+        end
+      end
+      i = i + 1
+    end
+  end
+  if depth > 0 then
+    return false, 'unfinished capture'
+  end
+  return true, nil
+end
+
 --- Check if a Lua regex pattern is valid
 --- @param pattern string The pattern to validate
 --- @return boolean, string|nil Whether valid, and error message if invalid
 local function is_valid_lua_pattern(pattern)
   if not is_string(pattern) then
     return false, 'Pattern must be a string'
+  end
+
+  local structure_ok, structure_err = check_pattern_structure(pattern)
+  if not structure_ok then
+    return false, structure_err
   end
 
   local success, err = pcall(function()
