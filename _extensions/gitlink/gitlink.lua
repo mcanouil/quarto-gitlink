@@ -264,7 +264,6 @@ local function reset_state()
   base_url = 'https://github.com'
   force_mentions_set = {}
   show_platform_badge = true
-  bare_links = false
   badge_position = 'after'
   badge_background_colour = '#c3c3c3'
   badge_text_colour = nil
@@ -1303,8 +1302,6 @@ local function envelope_safe_pass(handlers)
 end
 
 --- Turn element handlers into a pass over the body and `LINKED_METADATA_KEYS`.
---- An element filter walks every metadata value, so the pass walks the body
---- and the listed keys itself, and creates bare links in the listed keys.
 --- @param handlers table The element handlers for the pass
 --- @return table The filter table for the pass
 local function document_pass(handlers)
