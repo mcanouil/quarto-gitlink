@@ -482,9 +482,10 @@ local function get_repository(meta)
     end
   end
 
-  -- Read the project metadata (website/book) once, for the widget placeholder
-  -- check. Quarto 1 gives it through QUARTO_EXECUTE_INFO only.
-  local project_meta, project_meta_error, project_meta_path = meta_mod.get_project_metadata()
+  -- Report a QUARTO_EXECUTE_INFO file that Quarto 1 set but that cannot be
+  -- read. This call gives the path; engine does not. It stays silent when the
+  -- variable is unset, as on Quarto 2 or a page from the freeze cache.
+  local _, project_meta_error, project_meta_path = meta_mod.get_project_metadata()
   if project_meta_error then
     log.log_warning(
       EXTENSION_NAME,
@@ -579,6 +580,8 @@ local function get_repository(meta)
   end
 
   if widget_enabled then
+    -- engine reads the website and book maps on Quarto 1 and Quarto 2 alike.
+    local project_meta = engine.project_metadata(meta)
     widget.setup({
       extension_name = EXTENSION_NAME,
       widget_meta = widget_meta,
