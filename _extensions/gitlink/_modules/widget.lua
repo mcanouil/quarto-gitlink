@@ -90,7 +90,7 @@ end
 
 --- Tell whether the website or book metadata has a widget placeholder
 --- anywhere, as widget.js replaces every link to it on the page.
---- @param format_meta table|nil The project format.metadata table
+--- @param format_meta table|nil The project maps, `{ website = table|nil, book = table|nil }`
 --- @return boolean
 local function has_placeholder(format_meta)
   if type(format_meta) ~= 'table' then
@@ -442,7 +442,8 @@ end
 --- widget placeholder, as the widget would show nowhere else.
 --- @param spec table Fields: extension_name (string), widget_meta (table),
 --- platform (string), platform_config (table), base_url (string),
---- repository_name (string|nil), format_meta (table|nil), display_name (string)
+--- repository_name (string|nil), format_meta (table|nil: the project maps
+--- `{ website, book }`), display_name (string)
 --- @return nil
 function widget_module.setup(spec)
   if not quarto.doc.is_format('html:js') then
