@@ -580,6 +580,8 @@ local function get_repository(meta)
   end
 
   if widget_enabled then
+    -- engine reads the website and book maps on Quarto 1 and Quarto 2 alike.
+    local project_meta = engine.project_metadata(meta)
     widget.setup({
       extension_name = EXTENSION_NAME,
       widget_meta = widget_meta,
@@ -587,8 +589,7 @@ local function get_repository(meta)
       platform_config = config,
       base_url = base_url,
       repository_name = repository_name,
-      -- engine reads the website and book maps on Quarto 1 and Quarto 2 alike.
-      format_meta = (engine.project_metadata(meta)),
+      format_meta = project_meta,
       display_name = platforms.get_platform_display_name(platform),
     })
   end

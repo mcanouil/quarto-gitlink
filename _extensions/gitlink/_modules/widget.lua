@@ -442,8 +442,7 @@ end
 --- widget placeholder, as the widget would show nowhere else.
 --- @param spec table Fields: extension_name (string), widget_meta (table),
 --- platform (string), platform_config (table), base_url (string),
---- repository_name (string|nil), format_meta (table|nil: the project maps
---- `{ website, book }`), display_name (string)
+--- repository_name (string|nil), format_meta (table|nil), display_name (string)
 --- @return nil
 function widget_module.setup(spec)
   if not quarto.doc.is_format('html:js') then
