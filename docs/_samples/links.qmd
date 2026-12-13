@@ -1,0 +1,17 @@
+---
+title: "Gitlink"
+subtitle: "Git hosting references, turned into links."
+format:
+  typst:
+    output-file: links
+    papersize: a5
+    margin:
+      x: 2cm
+      y: 2cm
+---
+
+Fixed in #1, see also mcanouil/quarto-gitlink#1.
+
+The change landed in mcanouil/quarto-gitlink@cb0350d0316d1c420508338d02e56f5c8f907226, thanks to @mcanouil.
+
+A full URL is shortened: <https://github.com/mcanouil/quarto-gitlink/issues/1>

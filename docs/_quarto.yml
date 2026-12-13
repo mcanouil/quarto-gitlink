@@ -133,6 +133,8 @@ extensions:
       # There is no navbar; the widget sits in the docked sidebar instead, so
       # there are no navbar tools to restyle.
       style-navbar-tools: false
+  clip:
+    strict: true
   code-window:
     style: "macos"
     # Blocks here are configuration to copy rather than files to save, so a
