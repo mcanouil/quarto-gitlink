@@ -13,9 +13,9 @@ shots:
   - name: widget-clip
     source: _output/widget.html
     kind: video
-    viewport: {width: 960, height: 540}
+    viewport: {width: 960, height: 400}
     aria-label: "The repository widget in the navbar opens its menu and closes it again."
-    description: "A page with a title and three short paragraphs of linked references. At the right of the navbar, the repository widget shows the GitHub mark with its star and fork counts, next to the colour scheme toggle and the search button, which the reader does not use. The reader clicks the widget and a menu drops down with the entries Repository, Issues, Pull Requests, Releases, Add a Star, Create a Fork and Sponsor. After a moment the reader presses the Escape key and the menu closes."
+    description: "A page with a title and three short paragraphs, the first two with an issue, a commit and a mention as links. In the middle of the navbar, the repository widget shows the GitHub mark with its star and fork counts, next to the colour scheme toggle, and the search button sits at the far right. The reader uses neither. The reader clicks the widget and a menu drops down with the entries Repository, Issues, Pull Requests, Releases, Add a Star, Create a Fork and Sponsor. After a moment the reader presses the Escape key and the menu closes."
     steps:
       - wait: 1500
       - click: ".gitlink-widget-trigger"
@@ -25,11 +25,11 @@ shots:
   - name: widget-poster
     source: _output/widget.html
     kind: html
-    viewport: {width: 960, height: 540}
+    viewport: {width: 960, height: 400}
   - name: widget-html-light
     source: _output/widget.html
     kind: html
-    viewport: {width: 1280, height: 640}
+    viewport: {width: 1280, height: 400}
     steps:
       - wait: 1500
       - click: ".gitlink-widget-trigger"
@@ -37,7 +37,7 @@ shots:
     source: _output/widget.html
     kind: html
     scheme: dark
-    viewport: {width: 1280, height: 640}
+    viewport: {width: 1280, height: 400}
     steps:
       - wait: 1500
       - click: ".gitlink-widget-trigger"
@@ -45,3 +45,4 @@ shots:
     source: _output/links.pdf
     kind: pdf
     target: "1"
+    trim: {footer: 90}
