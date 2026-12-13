@@ -1,0 +1,18 @@
+---
+title: "Gitlink"
+subtitle: "Git hosting references, turned into links."
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    respect-user-color-scheme: true
+    toc: false
+    output-file: widget.html
+---
+
+Fixed in #1, see also mcanouil/quarto-gitlink#1.
+
+The change landed in mcanouil/quarto-gitlink@cb0350d0316d1c420508338d02e56f5c8f907226, thanks to @mcanouil.
+
+The repository widget sits in the navbar, with the live star and fork counts.

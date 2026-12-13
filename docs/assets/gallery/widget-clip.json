@@ -1,0 +1,5 @@
+{
+  "aria-label": "The repository widget in the navbar opens its menu and closes it again.",
+  "description": "A page with a title and three short paragraphs of linked references. At the right of the navbar, the repository widget shows the GitHub mark with its star and fork counts, next to the colour scheme toggle and the search button, which the reader does not use. The reader clicks the widget and a menu drops down with the entries Repository, Issues, Pull Requests, Releases, Add a Star, Create a Fork and Sponsor. After a moment the reader presses the Escape key and the menu closes.",
+  "duration": 7.08
+}

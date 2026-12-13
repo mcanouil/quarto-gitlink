@@ -10,6 +10,7 @@ page-layout: full
 title-block-style: none
 toc: false
 anchor-sections: false
+lightbox: auto
 ---
 
 ::: {.atelier-landing}
@@ -67,6 +68,27 @@ Writing a Quarto document about a project means either losing them or writing ev
 
 `gitlink` recognises the same forms the platforms do and turns them into links, across GitHub, GitLab, Codeberg, Gitea, and Bitbucket.
 It also draws a repository widget, with live star and fork counts, which is the one in the sidebar of this site.
+
+## See it in action
+
+The repository widget sits in the navbar, with live star and fork counts.
+The clip opens its menu and closes it again.
+
+{{< clip assets/gallery/widget-clip.mp4 poster=assets/gallery/widget-poster.png autoplay loop >}}
+
+The open menu, in the light and the dark scheme of the page.
+
+::: {layout-ncol=2}
+
+![Light scheme](assets/gallery/widget-html-light.png){group="html" fig-alt="A page with linked references and, at the right of the navbar, the repository widget with its menu open in the light scheme." width="1280" height="640" loading="lazy"}
+
+![Dark scheme](assets/gallery/widget-html-dark.png){group="html" fig-alt="The same page in the dark scheme, with the repository widget menu open." width="1280" height="640" loading="lazy"}
+
+:::
+
+In Typst the references are links in the PDF, and the widget is left out.
+
+![Typst page](assets/gallery/links-typst-1.png){fig-alt="A Typst page with a title and three lines of text. An issue number, a commit hash, a mention and a shortened URL each end with a small GitHub badge." width="641" height="910" loading="lazy" .nolightbox}
 
 ## Quick start
 
