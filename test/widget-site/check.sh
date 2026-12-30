@@ -44,6 +44,7 @@ link='href="https://github.com/mcanouil/quarto-gitlink/issues/123"'
 
 expect_present "default page rewrites #123" "${on_page}" "${link}"
 expect_present "default page has the widget" "${on_page}" "gitlink-widget-config"
+expect_present "widget data is safe in a script element" "${on_page}" 'Q\u0026A'
 expect_absent "enabled false leaves #123 as text" "${off_page}" "${link}"
 expect_present "enabled false keeps #123 as text" "${off_page}" "so #123 must stay plain text"
 expect_present "enabled false still sets up the widget" "${off_page}" "gitlink-widget-config"

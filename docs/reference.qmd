@@ -44,6 +44,8 @@ extensions:
 
 If `platform`, `base-url`, or `repository-name` is not set, the filter reads the project `repo-url`: `website.repo-url` first, then `book.repo-url`.
 For `repository-name`, the filter then uses the `origin` remote of the git repository.
+The name from the remote is the whole path, so a GitLab subgroup stays in it, as in `group/subgroup/project`.
+If `base-url` has a path, such as `https://host/gitea`, the filter removes that path from the start of the name.
 If the `repo-url` does not start with the base URL of a known platform, the filter shows a warning and ignores the `repo-url`.
 
 Quarto gives the project metadata to the filter in a file.
