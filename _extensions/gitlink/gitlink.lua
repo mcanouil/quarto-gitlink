@@ -257,34 +257,6 @@ local function resolve_badge_text_colour(pages)
   return text
 end
 
---- Reset module-level state to defaults.
---- Quarto can render multiple documents in one process, so module-level state
---- from a previous document must be cleared at the start of each Meta pass.
---- `references_ids_set` is rebuilt by `get_references` in its own pass.
-local function reset_state()
-  platform = 'github'
-  repository_name = nil
-  base_url = 'https://github.com'
-  force_mentions_set = {}
-  show_platform_badge = true
-  badge_position = 'after'
-  badge_background_colour = '#c3c3c3'
-  badge_text_colour = nil
-  badge_contrast_warned = false
-  normalize_links = true
-  fetch_titles = false
-  title_cache = {}
-  curl_available = nil
-  platform_config_cache = {}
-  all_platform_names_cache = nil
-  if platforms.clear_custom_platforms then
-    platforms.clear_custom_platforms()
-  end
-  -- Dependency tracking is per document; without a reset, dependencies added
-  -- for a previous document in the same process would be skipped here.
-  html_mod.reset_dependencies()
-end
-
 --- Get the cached list of all known platform names.
 --- @return table<integer, string> List of platform names
 local function get_all_platform_names()
@@ -338,6 +310,26 @@ local function parse_repo_url(url)
     end
   end
   return nil, nil, nil
+end
+
+--- Remove the sub-path of the base URL from the path of a git remote, as that
+--- path also holds it on a server such as `https://host/gitea`.
+--- A remote over SSH has no sub-path, so the name stays when less than
+--- `owner/repo` would be left.
+--- @param name string|nil The path of the remote, e.g. `gitea/owner/repo`
+--- @param url string The base URL of the platform
+--- @return string|nil The repository name
+local function strip_base_path(name, url)
+  local sub_path = url:gsub('^%a[%w+.-]*://', ''):match('^[^/]+/(.-)/*$')
+  if not name or str.is_empty(sub_path) then
+    return name
+  end
+  local prefix = sub_path .. '/'
+  local rest = name:sub(#prefix + 1)
+  if name:sub(1, #prefix) == prefix and rest:find('/', 1, true) then
+    return rest
+  end
+  return name
 end
 
 --- Replace each `{key}` placeholder in a URL format with its value.
@@ -440,10 +432,6 @@ end
 --- @param meta table The document metadata table.
 --- @return table The metadata table (unchanged).
 local function get_repository(meta)
-  -- Reset module-level state at the start of every document so a previous
-  -- render in a batch does not bleed into this one.
-  reset_state()
-
   -- Allow opt-out at the document level for drafts, templates, or any
   -- document where automatic link rewriting is undesirable. The navbar
   -- widget is gated independently so a site can run widget-only with
@@ -548,7 +536,7 @@ local function get_repository(meta)
   elseif parsed_repo_name then
     repository_name = parsed_repo_name
   else
-    repository_name = git.get_repository()
+    repository_name = strip_base_path(git.get_repository(), base_url)
   end
 
   show_platform_badge = checker:option('show-platform-badge') ~= false
@@ -779,7 +767,7 @@ local function match_commit_reference(config, text)
         return first, sha, first .. '@' .. short_sha
       else
         local user = match_username(config, '@' .. first)
-        local repo_part = repository_name and repository_name:match('/(.+)')
+        local repo_part = repository_name and repository_name:match('/([^/]+)$')
         if user and repo_part then
           return user .. '/' .. repo_part, sha, user .. '@' .. short_sha
         end
