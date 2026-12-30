@@ -36,7 +36,7 @@ extensions:
 | `badge-background-colour` | `#c3c3c3` | Badge background, as a hex code of 3, 4, 6, or 8 digits, or a CSS colour name. |
 | `badge-text-colour` | | Badge text colour, in the same forms. If not set, black or white, whichever has more contrast with the background. A translucent background is checked against light and dark pages in HTML, and a white page in Typst. |
 | `normalize-links` | `true` | Shorten a platform URL used as autolink text. |
-| `fetch-titles` | `false` | Fetch the page title of an autolinked URL and use it as the link text. Needs network access at render time. |
+| `fetch-titles` | `false` | Fetch the page title of an autolinked platform URL and use it as the link text. Needs network access at render time. |
 | `mentions` | | Citation identifiers to treat as mentions even when a bibliography entry exists. |
 | `widget` | `false` | The repository widget. See below. |
 
@@ -97,6 +97,7 @@ The comment anchors are `issuecomment-`, `discussion_r` and `pullrequestreview-`
 A URL with other text after the number, such as `/files`, keeps its full text and target.
 
 `fetch-titles` goes further and uses the page title instead, which needs network access while rendering and is off by default for that reason.
+Only an address under `base-url` or under the base URL of a known platform is fetched.
 
 ## Citations and mentions
 

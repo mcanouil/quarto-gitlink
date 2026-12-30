@@ -1169,33 +1169,58 @@ local function process_inlines(elem)
   return elem
 end
 
---- Fetch the HTML <title> of a URL via curl (best-effort, cached per render).
---- Returns nil when fetching is disabled, the URL cannot be reached, or curl
---- is not available. Failures log a warning but never abort the render.
+--- Tell whether a URL is on a platform: the configured base URL or the base
+--- URL of a known platform.
+--- @param uri string The URL to check
+--- @return boolean True if the URL is on a platform
+local function is_platform_url(uri)
+  if not uri:match('^https?://') then
+    return false
+  end
+  local bases = { base_url }
+  for _, name in ipairs(get_all_platform_names()) do
+    local config = get_platform_config(name)
+    if config and config.base_url then
+      table.insert(bases, config.base_url)
+    end
+  end
+  for _, base in ipairs(bases) do
+    local prefix = base:gsub('/+$', '') .. '/'
+    if uri:sub(1, #prefix) == prefix then
+      return true
+    end
+  end
+  return false
+end
+
+--- Fetch the HTML <title> of a platform URL via curl (best-effort, cached per render).
+--- curl starts without a shell, so the URL reaches it as written.
+--- Returns nil when the URL is not on a platform, cannot be reached, or curl
+--- is not available. Failures never abort the render.
 --- @param uri string The URL to fetch
 --- @return string|nil The page title, or nil if unavailable
 local function fetch_title_for(uri)
-  if not fetch_titles then
+  if not fetch_titles or not is_platform_url(uri) then
     return nil
   end
   local cached = title_cache[uri]
   if cached ~= nil then
     return cached or nil
   end
-  if uri:find('"', 1, true) or uri:find("'", 1, true) then
+  -- `--globoff` keeps `{}` and `[]` literal, and `--` ends the options.
+  local ok, body = pcall(pandoc.pipe, 'curl', {
+    '-fsL', '--globoff', '--max-time', '5', '-A', 'quarto-gitlink', '--', uri
+  }, '')
+  if not ok then
     title_cache[uri] = false
+    -- The error of `pandoc.pipe` differs between engines, so ask curl for its
+    -- version to tell a failed fetch from an absent curl.
+    if not pcall(pandoc.pipe, 'curl', { '--version' }, '') then
+      log.log_warning(EXTENSION_NAME, "Title fetch unavailable (could not start curl).")
+      fetch_titles = false
+    end
     return nil
   end
-  local handle = io.popen(
-    'curl -fsSL --max-time 5 -A "quarto-gitlink" "' .. uri .. '" 2>/dev/null', 'r'
-  )
-  if not handle then
-    log.log_warning(EXTENSION_NAME, "Title fetch unavailable (could not start curl).")
-    title_cache[uri] = false
-    return nil
-  end
-  local body = handle:read('*a') or ''
-  handle:close()
   local raw_title = body:match('<title[^>]*>(.-)</title>')
   if not raw_title or raw_title == '' then
     title_cache[uri] = false
@@ -1224,8 +1249,8 @@ end
 --- avoids a doubly nested link, because the `Str` pass also descends into link
 --- content and would re-process the shortened text.
 --- When `gitlink.fetch-titles` is true, an autolink whose target points at a
---- known platform URL is given a title-derived link text (issue/PR/commit
---- title) instead of the URL when the fetch succeeds.
+--- platform URL is given the page title as link text instead of the URL when
+--- the fetch succeeds.
 --- @param elem pandoc.Link The link element to process
 --- @return pandoc.Link|pandoc.Str The original link, a retitled link, or the unwrapped URL
 local function process_link(elem)
