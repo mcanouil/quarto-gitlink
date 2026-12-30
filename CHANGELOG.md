@@ -4,8 +4,8 @@
 
 ### Bug Fixes
 
-- fix: A repository name with a dot, such as `owner.github.io`, now gives the right links. The full remote address, with any credentials in it, could be written into the page.
-- fix: A GitLab subgroup now stays in the repository name that is read from the git remote, and a `base-url` with a path is no longer repeated in the links.
+- fix: A repository name with a dot, such as `owner.github.io`, now gives the right links. The full remote address, with any credentials in it, could be written into the page. (#132)
+- fix: A GitLab subgroup now stays in the repository name that is read from the git remote, and a `base-url` with a path is no longer repeated in the links. (#132)
 
 ## 1.16.2 (2026-12-30)
 
