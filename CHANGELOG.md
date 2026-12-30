@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.16.1 (2026-12-30)
+
 ### Bug Fixes
 
 - fix: Under Quarto 2, the widget now warns when no repository resolves and the navigation links to `#gitlink-widget`. It used to stay silent, as it could not read the project metadata. (#123)
