@@ -5,6 +5,7 @@
 ### Bug Fixes
 
 - fix: Under Quarto 2, the widget now warns when no repository resolves and the navigation links to `#gitlink-widget`. It used to stay silent, as it could not read the project metadata. (#123)
+- fix: `fetch-titles` now passes the address to `curl` as written, without a shell, and fetches platform URLs only. (#127)
 
 ## 1.16.0 (2026-12-03)
 
