@@ -79,6 +79,9 @@ local fetch_titles = false
 --- @type table<string, string> Cache of fetched titles by URL
 local title_cache = {}
 
+--- @type boolean|nil Whether curl starts, nil until a failed fetch asks
+local curl_available = nil
+
 --- @type table<string, table|false> Cached platform configurations by name (per render); false means "looked up and not found"
 local platform_config_cache = {}
 
@@ -271,6 +274,7 @@ local function reset_state()
   normalize_links = true
   fetch_titles = false
   title_cache = {}
+  curl_available = nil
   platform_config_cache = {}
   all_platform_names_cache = nil
   if platforms.clear_custom_platforms then
@@ -1177,16 +1181,16 @@ local function is_platform_url(uri)
   if not uri:match('^https?://') then
     return false
   end
-  local bases = { base_url }
+  local function is_under(base)
+    local prefix = base:gsub('/+$', '') .. '/'
+    return uri:sub(1, #prefix) == prefix
+  end
+  if is_under(base_url) then
+    return true
+  end
   for _, name in ipairs(get_all_platform_names()) do
     local config = get_platform_config(name)
-    if config and config.base_url then
-      table.insert(bases, config.base_url)
-    end
-  end
-  for _, base in ipairs(bases) do
-    local prefix = base:gsub('/+$', '') .. '/'
-    if uri:sub(1, #prefix) == prefix then
+    if config and config.base_url and is_under(config.base_url) then
       return true
     end
   end
@@ -1194,20 +1198,18 @@ local function is_platform_url(uri)
 end
 
 --- Fetch the HTML <title> of a platform URL via curl (best-effort, cached per render).
---- curl starts without a shell, so the URL reaches it as written.
 --- Returns nil when the URL is not on a platform, cannot be reached, or curl
 --- is not available. Failures never abort the render.
 --- @param uri string The URL to fetch
 --- @return string|nil The page title, or nil if unavailable
 local function fetch_title_for(uri)
-  if not fetch_titles or not is_platform_url(uri) then
+  if not fetch_titles or curl_available == false or not is_platform_url(uri) then
     return nil
   end
   local cached = title_cache[uri]
   if cached ~= nil then
     return cached or nil
   end
-  -- `--globoff` keeps `{}` and `[]` literal, and `--` ends the options.
   local ok, body = pcall(pandoc.pipe, 'curl', {
     '-fsL', '--globoff', '--max-time', '5', '-A', 'quarto-gitlink', '--', uri
   }, '')
@@ -1215,9 +1217,11 @@ local function fetch_title_for(uri)
     title_cache[uri] = false
     -- The error of `pandoc.pipe` differs between engines, so ask curl for its
     -- version to tell a failed fetch from an absent curl.
-    if not pcall(pandoc.pipe, 'curl', { '--version' }, '') then
-      log.log_warning(EXTENSION_NAME, "Title fetch unavailable (could not start curl).")
-      fetch_titles = false
+    if curl_available == nil then
+      curl_available = pcall(pandoc.pipe, 'curl', { '--version' }, '')
+      if not curl_available then
+        log.log_warning(EXTENSION_NAME, "Title fetch unavailable (could not start curl).")
+      end
     end
     return nil
   end

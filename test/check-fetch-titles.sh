@@ -39,20 +39,21 @@ render() {
 	: >"${tmp}/curl.log"
 	(cd "${tmp}/site" && CURL_LOG="${tmp}/curl.log" PATH="${tmp}/bin:${PATH}" \
 		"${quarto}" render page.qmd --to html >"${tmp}/render.log" 2>&1 </dev/null) || {
-		cat "${tmp}/render.log" >&2
-		exit 1
-	}
+			cat "${tmp}/render.log" >&2
+			exit 1
+		}
 }
 
 # expect_calls <address>...: curl ran once for each address, in this order.
-# A failed fetch adds a 'curl --version' call, to check that curl is there.
+# The first failed fetch adds one 'curl --version' call, to check that curl is there.
 expect_calls() {
-	local address
+	local address checked=0
 	: >"${tmp}/expected.log"
 	for address in "$@"; do
 		printf '%s\n' -fsL --globoff --max-time 5 -A quarto-gitlink -- "${address}" '<end>' >>"${tmp}/expected.log"
-		if [[ "${address}" == */missing ]]; then
+		if [[ "${address}" == */missing && "${checked}" -eq 0 ]]; then
 			printf '%s\n' --version '<end>' >>"${tmp}/expected.log"
+			checked=1
 		fi
 	done
 	if ! diff "${tmp}/expected.log" "${tmp}/curl.log" >&2; then
@@ -62,6 +63,7 @@ expect_calls() {
 }
 
 # Each address is written as Pandoc passes it to the filter.
+# shellcheck disable=SC2016 # an address holds a literal $(pwd)
 addresses=(
 	'https://github.com/owner/repo/issues/1?a=$(pwd)'
 	'https://github.com/owner/repo/issues/2?a=%60pwd%60'
@@ -77,9 +79,9 @@ if ! grep -q 'Stub title' "${tmp}/site/page.html"; then
 	fail=1
 fi
 
-# Only an address on a platform is fetched.
-render true 'https://example.com/page' 'https://github.com.example.com/owner/repo' 'https://github.com/owner/missing'
-expect_calls 'https://github.com/owner/missing'
+render true 'https://example.com/page' 'https://github.com.example.com/owner/repo' \
+	'https://github.com/owner/missing' 'https://github.com/other/missing'
+expect_calls 'https://github.com/owner/missing' 'https://github.com/other/missing'
 if grep -q 'Stub title' "${tmp}/site/page.html"; then
 	echo "FAIL: a failed fetch or another host gave a title." >&2
 	fail=1
