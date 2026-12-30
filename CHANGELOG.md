@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Performance
+
+- perf: A page with many words renders faster, as the filter now builds the URL patterns only for a word that starts with the base URL of a platform. The links are the same. (#129)
+
 ## 1.16.1 (2026-12-30)
 
 ### Bug Fixes

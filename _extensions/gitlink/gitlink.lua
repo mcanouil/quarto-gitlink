@@ -844,7 +844,8 @@ local function process_issues_and_mrs(elem, current_platform, current_base_url)
     local all_platform_names = get_all_platform_names()
     for _, platform_name in ipairs(all_platform_names) do
       local platform_config = get_platform_config(platform_name)
-      if platform_config then
+      -- Every URL pattern below starts with the base URL, and most words are no URL.
+      if platform_config and url_text:find(platform_config.base_url, 1, true) == 1 then
         local platform_base_url = platform_config.base_url
         local escaped_platform_url = str.escape_pattern(platform_base_url)
         local url_prefix = '^' .. escaped_platform_url .. '/([^/]+/[^/]+)/%-?/?'
@@ -947,7 +948,8 @@ local function process_users(elem, current_platform)
   local all_platform_names = get_all_platform_names()
   for _, platform_name in ipairs(all_platform_names) do
     local platform_config = get_platform_config(platform_name)
-    if platform_config then
+    -- The URL pattern below starts with the base URL, and most words are no URL.
+    if platform_config and text:find(platform_config.base_url, 1, true) == 1 then
       local platform_base_url = platform_config.base_url
       local escaped_platform_url = str.escape_pattern(platform_base_url)
       local path = text:match('^' .. escaped_platform_url .. '/([^/]+)$')
@@ -989,7 +991,8 @@ local function process_commits(elem, current_platform, current_base_url)
     local all_platform_names = get_all_platform_names()
     for _, platform_name in ipairs(all_platform_names) do
       local platform_config = get_platform_config(platform_name)
-      if platform_config then
+      -- Every URL pattern below starts with the base URL, and most words are no URL.
+      if platform_config and text:find(platform_config.base_url, 1, true) == 1 then
         local platform_base_url = platform_config.base_url
         local escaped_platform_url = str.escape_pattern(platform_base_url)
         local url_pattern = '^' .. escaped_platform_url .. '/([^/]+/[^/]+)/%-?/?commits?/(%x+)$'
