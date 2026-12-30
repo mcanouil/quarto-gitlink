@@ -10,4 +10,4 @@ repository-code: "https://github.com/mcanouil/quarto-gitlink"
 url: "http://m.canouil.dev/quarto-gitlink/"
 license: "MIT"
 date-released: "2026-12-30"
-version: 1.16.2
+version: 1.16.3

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.16.3 (2026-12-30)
+
 ### Bug Fixes
 
 - fix: A repository name with a dot, such as `owner.github.io`, now gives the right links. The full remote address, with any credentials in it, could be written into the page. (#132)
