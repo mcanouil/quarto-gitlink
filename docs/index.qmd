@@ -74,7 +74,7 @@ It also draws a repository widget, with live star and fork counts, which is the 
 On a page with a navbar, the repository widget sits in the navbar, with live star and fork counts.
 The clip opens its menu and closes it again.
 
-{{< clip assets/gallery/widget-clip.mp4 poster=assets/gallery/widget-poster.png autoplay loop >}}
+{{< clip assets/gallery/widget-clip.mp4 autoplay loop poster=assets/gallery/widget-poster.png >}}
 
 The open menu, in the light and the dark scheme of the page.
 
