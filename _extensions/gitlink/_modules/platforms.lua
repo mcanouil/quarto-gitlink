@@ -59,6 +59,70 @@ local function convert_yaml_value(yaml_value)
   end
 end
 
+--- Wrap the text of each quoted YAML value in a code span.
+--- `pandoc.read` reads YAML values as Markdown, which changes a pattern such as
+--- `([^/]+/[^/#]+)#(%d+)`, most of all on Quarto 2. A code span keeps it as written.
+--- @param content string The YAML text
+--- @return string The YAML text with each quoted value in a code span
+local function quoted_values_as_code(content)
+  local parts = {}
+  local position = 1
+  -- The last character on the line that is not a blank. A quote opens a value only after some.
+  local previous = nil
+  while position <= #content do
+    local char = content:sub(position, position)
+    local stop = position
+    if char == '#' and (position == 1 or content:sub(position - 1, position - 1):match('%s')) then
+      stop = (content:find('\n', position, true) or #content + 1) - 1
+    elseif (char == "'" or char == '"') and (previous == nil or previous:match('[:%-%[{,]')) then
+      stop = position + 1
+      while stop <= #content do
+        local next_char = content:sub(stop, stop)
+        if char == '"' and next_char == '\\' then
+          stop = stop + 2
+        elseif char == "'" and content:sub(stop, stop + 1) == "''" then
+          stop = stop + 2
+        elseif next_char == char then
+          break
+        else
+          stop = stop + 1
+        end
+      end
+    end
+
+    local token = content:sub(position, stop)
+    local is_value = #token > 2 and (char == "'" or char == '"') and token:sub(-1) == char
+      -- A key is not read as Markdown.
+      and not content:match('^[ \t]*:', stop + 1)
+    if is_value then
+      local text = token:sub(2, -2)
+      local longest = 0
+      for run in text:gmatch('`+') do
+        longest = math.max(longest, #run)
+      end
+      local fence = string.rep('`', longest + 1)
+      local pad = (text:sub(1, 1) == '`' or text:sub(-1) == '`') and ' ' or ''
+      token = char .. fence .. pad .. text .. pad .. fence .. char
+    end
+    table.insert(parts, token)
+
+    if char == '\n' then
+      previous = nil
+    elseif not char:match('%s') then
+      previous = content:sub(stop, stop)
+    end
+    position = stop + 1
+  end
+  return table.concat(parts)
+end
+
+--- Read the metadata of a YAML text, with each quoted value as written.
+--- @param content string The YAML text
+--- @return table The metadata
+local function read_yaml(content)
+  return pandoc.read('---\n' .. quoted_values_as_code(content) .. '\n---', 'markdown').meta
+end
+
 -- ============================================================================
 -- CONFIGURATION LOADING
 -- ============================================================================
@@ -78,7 +142,7 @@ local function load_platforms(yaml_path)
   file:close()
 
   local success, result = pcall(function()
-    local meta = pandoc.read('---\n' .. content .. '\n---', 'markdown').meta
+    local meta = read_yaml(content)
     if meta and meta.platforms then
       return convert_yaml_value(meta.platforms)
     end
@@ -259,7 +323,7 @@ function platforms_module.load_custom_platform_from_yaml(yaml_string, platform_n
   end
 
   local success, result = pcall(function()
-    local meta = pandoc.read('---\n' .. yaml_string .. '\n---', 'markdown').meta
+    local meta = read_yaml(yaml_string)
     if meta and meta.platforms and meta.platforms[platform_name] then
       return convert_yaml_value(meta.platforms[platform_name])
     end
