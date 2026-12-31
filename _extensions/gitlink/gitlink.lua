@@ -458,7 +458,7 @@ local function get_repository(meta)
     local custom_file_path = paths.resolve_project_path(original_path)
     local ok, err = platforms.initialise(custom_file_path)
     if not ok then
-      log.log_error(
+      log.log_warning(
         EXTENSION_NAME,
         "Failed to load custom platforms from '" .. original_path .. "':\n" ..
         (err or 'unknown error') .. '\nUsing the built-in platforms only.'
@@ -469,7 +469,7 @@ local function get_repository(meta)
   if str.is_empty(meta_custom_platforms) then
     local ok, err = platforms.initialise()
     if not ok then
-      log.log_error(EXTENSION_NAME, "Failed to load built-in platforms:\n" .. (err or 'unknown error'))
+      log.log_warning(EXTENSION_NAME, "Failed to load built-in platforms:\n" .. (err or 'unknown error'))
       return meta
     end
   end
@@ -513,7 +513,7 @@ local function get_repository(meta)
   local config = get_platform_config(platform)
   if not config then
     local available_platforms = table.concat(get_all_platform_names(), ', ')
-    log.log_error(
+    log.log_warning(
       EXTENSION_NAME,
       "Unsupported platform: '" .. platform ..
       "'. Supported platforms are: " .. available_platforms .. '.'

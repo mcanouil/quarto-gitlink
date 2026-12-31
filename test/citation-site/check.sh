@@ -142,8 +142,8 @@ expect_log "Schema: issue pattern with a back-reference to a missing capture is 
 expect_log "Schema: issue pattern with a back-reference to an open capture is rejected" 'Invalid Lua regex in issue[8]: invalid capture index %1'
 expect_not_in "Schema: invalid user patterns give no mention link" "bad-user.html" 'href="https://forge.example.org/alice"'
 expect_not_in "Schema: invalid user patterns do not fall back to GitHub links" "bad-user.html" 'href="https://github.com/alice"'
-expect_log "Schema: platform from a rejected file is reported as unsupported" "Unsupported platform: 'listuser'"
-expect_log "Missing file: the load failure is reported" "Failed to load custom platforms from 'does-not-exist.yml'"
+expect_log "Schema: platform from a rejected file is reported as unsupported" "(W) [gitlink] Unsupported platform: 'listuser'"
+expect_log "Missing file: the load failure is reported" "(W) [gitlink] Failed to load custom platforms from 'does-not-exist.yml'"
 expect_not_log "Missing file: the built-in platform is still supported" "Unsupported platform: 'github'"
 expect_in "Missing file: issue links with the built-in platform" "missing-platforms.html" 'href="https://github.com/quarto-dev/quarto-cli/issues/1863"'
 expect_in "Missing file: mention links with the built-in platform" "missing-platforms.html" 'href="https://github.com/cderv"'
@@ -154,6 +154,21 @@ typ_root="typst-root.typ"
 expect_in "Typst, path from the project root: citation stays a citation" "${typ_root}" "@canouil_nacho_2020"
 expect_not_in "Typst, path from the project root: citation is not turned into a user link" "${typ_root}" '"https://github.com/canouil"'
 expect_in "Typst, path from the project root: user mention becomes a link" "${typ_root}" '"https://github.com/mcanouil"'
+
+# The built-in platforms file ships with the extension, so a copy without it is
+# the only way to reach the failure to read it.
+broken="$(mktemp -d)"
+trap 'rm -rf "${broken}"' EXIT
+cp -R "${site_dir}/../../_extensions" "${broken}/_extensions"
+rm "${broken}/_extensions/gitlink/platforms.yml"
+printf -- '---\ntitle: "No built-in platforms"\nfilters:\n  - gitlink\n---\n\nIssue #1.\n' >"${broken}/page.qmd"
+if broken_log="$(quarto render "${broken}/page.qmd" 2>&1)" &&
+	grep -qF -- "(W) [gitlink] Failed to load built-in platforms" <<<"${broken_log}" &&
+	grep -qF -- "Issue #1." "${broken}/page.html"; then
+	report "ok" "No built-in platforms: a warning, and the page is written"
+else
+	report "FAIL" "No built-in platforms: a warning, and the page is written"
+fi
 
 if [[ "${failures}" -gt 0 ]]; then
 	printf '\n%d check(s) failed.\n' "${failures}" >&2
