@@ -90,6 +90,7 @@ A reference is matched against a whole word.
 Text inside a code span, and a hash that sits in the middle of a longer token, are both left as they are.
 
 `base-url` points any of these at a self-hosted instance, and `custom-platforms-file` adds a platform of your own.
+In that file, put each pattern in quotation marks, so that the extension reads it as written.
 
 ## URL processing
 

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - fix: An unknown platform or a custom platforms file that cannot be read no longer makes Quarto 2 end with an error, and neither does a wrong option. Both versions of Quarto now show a warning and write the page. (#135)
+- fix: On Quarto 2, a cross-repository reference such as `owner/repo#1` is now a link. A quoted pattern in a custom platforms file is now read as written on Quarto 1 and Quarto 2.
 
 ## 1.16.3 (2026-12-30)
 
