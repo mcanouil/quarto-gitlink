@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: An unknown platform or a custom platforms file that cannot be read no longer makes Quarto 2 end with an error, and neither does a wrong option. Both versions of Quarto now show a warning and write the page. (#135)
+
 ## 1.16.3 (2026-12-30)
 
 ### Bug Fixes
