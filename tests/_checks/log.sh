@@ -2,8 +2,12 @@
 # log.sh <document> <text>...: render a copy of the document, and look for each
 # text in the log. A message of several lines has its level on the first line
 # only, so 'printsMessage' cannot read the other lines.
+# With LINE_TEXT and LINE_TOTAL set, the log holds that text on COUNT lines.
 # Set QUARTO to test another binary.
 set -euo pipefail
+
+# shellcheck source=tests/_extensions/mcanouil/extension-test/checks/lib.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../_extensions/mcanouil/extension-test/checks/lib.sh"
 
 tests="$(cd "$(dirname "$0")/.." && pwd)"
 document="$1"
@@ -18,18 +22,11 @@ log="$(cd "${tmp}" && "${QUARTO:-quarto}" render "${page}.qmd" --to html 2>&1 </
 	printf '%s\n' "${log}" >&2
 	exit 1
 }
-status=0
 for text in "$@"; do
-	grep -qF -- "${text}" <<<"${log}" || {
-		echo "not ok - the log lacks: ${text}"
-		status=1
-	}
+	expect "log: ${text}" "this text in the render log" grep -qF -- "${text}" <<<"${log}"
 done
-if [[ "${document}" == custom/rejected-patterns.qmd ]]; then
-	count="$(grep -cF -- 'User pattern must have exactly one capture group' <<<"${log}" || true)"
-	[[ "${count}" -eq 4 ]] || {
-		echo "not ok - ${count} user patterns were rejected for their captures, not 4"
-		status=1
-	}
+if [[ -n "${LINE_TEXT:-}" ]]; then
+	count="$(grep -cF -- "${LINE_TEXT}" <<<"${log}" || true)"
+	expect "${LINE_TEXT}" "${LINE_TOTAL} lines, found ${count}" test "${count}" -eq "${LINE_TOTAL}"
 fi
-exit "${status}"
+tap_done

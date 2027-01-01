@@ -2,47 +2,28 @@
 # What the filter must and must not touch in the navigation and the metadata.
 set -euo pipefail
 
-failures=0
+# shellcheck source=tests/_extensions/mcanouil/extension-test/checks/lib.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../_extensions/mcanouil/extension-test/checks/lib.sh"
+
 site="$(dirname "${EXTENSION_TEST_OUTPUT:?}")"
 
-report() {
-	local status="${1}" label="${2}"
-	if [[ "${status}" == "not ok" ]]; then
-		failures=$((failures + 1))
-		printf 'not ok - %s\n' "${label}"
-	fi
-}
-index="${site}/index.html"
-about="${site}/about.html"
-bitbucket="${site}/bitbucket.html"
-
 expect_present() {
-	local label="${1}" file="${2}" text="${3}"
-	if grep -qF -- "${text}" "${file}"; then
-		report "ok" "${label}"
-	else
-		report "not ok" "${label}"
-	fi
+	expect "$1" "$3 in $(basename "$2")" has "$2" "$3"
 }
 
 expect_absent() {
-	local label="${1}" file="${2}" text="${3}"
-	if grep -qF -- "${text}" "${file}"; then
-		report "not ok" "${label}"
-	else
-		report "ok" "${label}"
-	fi
+	expect "$1" "no $3 in $(basename "$2")" lacks "$2" "$3"
 }
 
 expect_count() {
-	local label="${1}" file="${2}" text="${3}" wanted="${4}" found
-	found="$({ grep -oF -- "${text}" "${file}" || true; } | wc -l | tr -d ' ')"
-	if [[ "${found}" -ge "${wanted}" ]]; then
-		report "ok" "${label}"
-	else
-		report "not ok" "${label} (found ${found}, wanted at least ${wanted})"
-	fi
+	local found
+	found="$({ grep -oF -- "$3" "$2" || true; } | wc -l | tr -d ' ')"
+	expect "$1" "at least $4 of $3, found ${found}" test "${found}" -ge "$4"
 }
+
+index="${site}/index.html"
+about="${site}/about.html"
+bitbucket="${site}/bitbucket.html"
 
 # Targets that go through an inline markdown-pipeline entry keep their URL.
 expect_present "navbar item href" "${index}" \
@@ -79,4 +60,4 @@ expect_present "reference converts on the about page" "${about}" \
 expect_present "navbar item text stays plain" "${index}" \
 	'<span class="menu-text">Issue #1</span>'
 
-[[ "${failures}" -eq 0 ]]
+tap_done

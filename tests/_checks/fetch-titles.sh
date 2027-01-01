@@ -4,6 +4,9 @@
 # Set QUARTO to test another binary.
 set -euo pipefail
 
+# shellcheck source=tests/_extensions/mcanouil/extension-test/checks/lib.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../_extensions/mcanouil/extension-test/checks/lib.sh"
+
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 quarto="${QUARTO:-quarto}"
 tmp="$(mktemp -d)"
@@ -23,8 +26,6 @@ done
 printf '<html><title>Stub title</title></html>\n'
 STUB
 chmod +x "${tmp}/bin/curl"
-
-fail=0
 
 # render <fetch-titles> <autolink address>...
 render() {
@@ -57,10 +58,7 @@ expect_calls() {
 			checked=1
 		fi
 	done
-	if ! diff "${tmp}/expected.log" "${tmp}/curl.log" >&2; then
-		echo "FAIL: curl did not get the expected arguments." >&2
-		fail=1
-	fi
+	expect "curl arguments of $# addresses" "the calls of expected.log" diff "${tmp}/expected.log" "${tmp}/curl.log" >&2
 }
 
 # Each address is written as Pandoc passes it to the filter.
@@ -75,23 +73,14 @@ addresses=(
 )
 render true "${addresses[@]}" "${addresses[0]}"
 expect_calls "${addresses[@]}"
-if ! grep -q 'Stub title' "${tmp}/site/page.html"; then
-	echo "FAIL: the page does not show the fetched title." >&2
-	fail=1
-fi
+expect "a fetched title" "the title on the page" has "${tmp}/site/page.html" 'Stub title'
 
 render true 'https://example.com/page' 'https://github.com.example.com/owner/repo' \
 	'https://github.com/owner/missing' 'https://github.com/other/missing'
 expect_calls 'https://github.com/owner/missing' 'https://github.com/other/missing'
-if grep -q 'Stub title' "${tmp}/site/page.html"; then
-	echo "FAIL: a failed fetch or another host gave a title." >&2
-	fail=1
-fi
+expect "a failed fetch or another host" "no title on the page" lacks "${tmp}/site/page.html" 'Stub title'
 
 render false "${addresses[@]}"
 expect_calls
 
-if [ "${fail}" -eq 0 ]; then
-	echo "OK: fetch-titles passes each address to curl as written."
-fi
-exit "${fail}"
+tap_done

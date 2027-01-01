@@ -4,6 +4,9 @@
 # Set QUARTO to test another binary.
 set -euo pipefail
 
+# shellcheck source=tests/_extensions/mcanouil/extension-test/checks/lib.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../_extensions/mcanouil/extension-test/checks/lib.sh"
+
 tests="$(cd "$(dirname "$0")/.." && pwd)"
 tmp="$(mktemp -d)"
 trap 'rm -rf "${tmp}"' EXIT
@@ -16,11 +19,6 @@ log="$(cd "${tmp}" && "${QUARTO:-quarto}" render page.qmd --to html 2>&1 </dev/n
 	printf '%s\n' "${log}" >&2
 	exit 1
 }
-grep -qF -- "Could not read the project metadata (invalid JSON) from" <<<"${log}" || {
-	echo "not ok - no warning about the invalid JSON"
-	exit 1
-}
-grep -qF -- 'href="https://github.com/owner/repo/issues/1"' "${tmp}/page.html" || {
-	echo "not ok - the reference did not become a link"
-	exit 1
-}
+expect "a warning about the invalid JSON" "Could not read the project metadata (invalid JSON) from" grep -qF -- "Could not read the project metadata (invalid JSON) from" <<<"${log}"
+expect "the reference becomes a link" 'href="https://github.com/owner/repo/issues/1"' grep -qF -- 'href="https://github.com/owner/repo/issues/1"' "${tmp}/page.html"
+tap_done

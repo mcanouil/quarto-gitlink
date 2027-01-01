@@ -2,36 +2,21 @@
 # `enabled: false` leaves references as text, and the widget is still set up.
 set -euo pipefail
 
-failures=0
+# shellcheck source=tests/_extensions/mcanouil/extension-test/checks/lib.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../_extensions/mcanouil/extension-test/checks/lib.sh"
+
 site="$(dirname "${EXTENSION_TEST_OUTPUT:?}")"
 
-report() {
-	local status="${1}" label="${2}"
-	if [[ "${status}" == "not ok" ]]; then
-		failures=$((failures + 1))
-		printf 'not ok - %s\n' "${label}"
-	fi
-}
-on_page="${site}/links.html"
-off_page="${site}/widget-only.html"
-
 expect_present() {
-	local label="${1}" file="${2}" text="${3}"
-	if grep -qF -- "${text}" "${file}"; then
-		report "ok" "${label}"
-	else
-		report "not ok" "${label}"
-	fi
+	expect "$1" "$3 in $(basename "$2")" has "$2" "$3"
 }
 
 expect_absent() {
-	local label="${1}" file="${2}" text="${3}"
-	if grep -qF -- "${text}" "${file}"; then
-		report "not ok" "${label}"
-	else
-		report "ok" "${label}"
-	fi
+	expect "$1" "no $3 in $(basename "$2")" lacks "$2" "$3"
 }
+
+on_page="${site}/links.html"
+off_page="${site}/widget-only.html"
 
 link='href="https://github.com/mcanouil/quarto-gitlink/issues/123"'
 
@@ -50,4 +35,4 @@ expect_present "bare placeholder still renders" "${on_page}" 'href="./#gitlink-w
 
 expect_present "the Codeberg page targets Codeberg" "${site}/codeberg.html" 'https://codeberg.org/forgejo/forgejo'
 expect_absent "Codeberg has no Discussions entry" "${site}/codeberg.html" '"label":"Discussions"'
-[[ "${failures}" -eq 0 ]]
+tap_done

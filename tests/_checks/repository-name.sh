@@ -4,6 +4,9 @@
 # Set QUARTO to test another binary.
 set -euo pipefail
 
+# shellcheck source=tests/_extensions/mcanouil/extension-test/checks/lib.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../_extensions/mcanouil/extension-test/checks/lib.sh"
+
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 quarto="${QUARTO:-quarto}"
 tmp="$(mktemp -d)"
@@ -12,8 +15,6 @@ trap 'rm -rf "${tmp}"' EXIT
 cp -R "${root}/_extensions" "${tmp}/_extensions"
 git -C "${tmp}" init --quiet
 git -C "${tmp}" remote add origin https://example.com/owner/repo.git
-
-status=0
 
 # check <remote> <platform> <base-url or -> <reference> <expected link>
 check() {
@@ -30,10 +31,7 @@ check() {
 	}
 	local actual
 	actual="$(awk -v RS= '{ gsub(/\n/, " "); gsub(/\\/, "") } 1' "${tmp}/page.md")"
-	if [ "${actual}" != "$5" ]; then
-		printf 'FAIL: %s, %s: expected %s, got %s\n' "$2" "$4" "$5" "${actual}" >&2
-		status=1
-	fi
+	expect "$2, $1, $4" "$5, got ${actual}" test "${actual}" = "$5"
 }
 
 check 'https://user:not-a-token@github.com/owner/owner.github.io.git' github - '#1' \
@@ -50,5 +48,4 @@ check 'git@git.example.com:owner/repo.git' gitea https://git.example.com/gitea '
 check 'git@git.example.com:gitea/repo.git' gitea https://git.example.com/gitea '#1' \
 	'[#1 (Gitea)](https://git.example.com/gitea/gitea/repo/issues/1)'
 
-[ "${status}" -eq 0 ] && echo "OK: the git remote gives the right repository name."
-exit "${status}"
+tap_done

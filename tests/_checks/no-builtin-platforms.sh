@@ -3,6 +3,9 @@
 # the only way to reach the failure to read it.
 set -euo pipefail
 
+# shellcheck source=tests/_extensions/mcanouil/extension-test/checks/lib.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../_extensions/mcanouil/extension-test/checks/lib.sh"
+
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 tmp="$(mktemp -d)"
 trap 'rm -rf "${tmp}"' EXIT
@@ -15,11 +18,6 @@ log="$(cd "${tmp}" && "${QUARTO:-quarto}" render page.qmd --to html 2>&1 </dev/n
 	printf '%s\n' "${log}" >&2
 	exit 1
 }
-grep -qF -- "Failed to load built-in platforms" <<<"${log}" || {
-	echo "not ok - no warning about the built-in platforms"
-	exit 1
-}
-grep -qF -- "Issue #1." "${tmp}/page.html" || {
-	echo "not ok - the page was not written"
-	exit 1
-}
+expect "a warning about the built-in platforms" "Failed to load built-in platforms" grep -qF -- "Failed to load built-in platforms" <<<"${log}"
+expect "the page is written" "Issue #1." grep -qF -- "Issue #1." "${tmp}/page.html"
+tap_done

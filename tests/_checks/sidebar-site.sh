@@ -2,24 +2,23 @@
 # Both sidebar widgets are set up on a page at each depth of the site.
 set -euo pipefail
 
-site="$(dirname "${EXTENSION_TEST_OUTPUT:?}")"
-failures=0
+# shellcheck source=tests/_extensions/mcanouil/extension-test/checks/lib.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../_extensions/mcanouil/extension-test/checks/lib.sh"
 
-# expect <page> <text>
-expect() {
-	grep -qF -- "$2" "${site}/$1" || {
-		printf 'not ok - %s lacks %s\n' "$1" "$2"
-		failures=$((failures + 1))
-	}
+site="$(dirname "${EXTENSION_TEST_OUTPUT:?}")"
+
+# expect_present <page> <text>
+expect_present() {
+	expect "$1 holds $2" "$2" has "${site}/$1" "$2"
 }
 
-expect index.html 'href="./#gitlink-widget"'
-expect program/index.html 'href="../#gitlink-widget"'
-expect program/index.html 'href="https://github.com/mcanouil/quarto-gitlink/issues/42"'
-expect sessions/01-introduction-setup/index.html 'href="../../#gitlink-widget"'
-expect sessions/02-authoring-essentials/index.html 'Link rewriting is disabled on this page, so #123 must stay plain text'
+expect_present index.html 'href="./#gitlink-widget"'
+expect_present program/index.html 'href="../#gitlink-widget"'
+expect_present program/index.html 'href="https://github.com/mcanouil/quarto-gitlink/issues/42"'
+expect_present sessions/01-introduction-setup/index.html 'href="../../#gitlink-widget"'
+expect_present sessions/02-authoring-essentials/index.html 'Link rewriting is disabled on this page, so #123 must stay plain text'
 for page in index.html program/index.html sessions/01-introduction-setup/index.html sessions/02-authoring-essentials/index.html; do
-	expect "${page}" 'id="gitlink-widget-config"'
-	expect "${page}" 'widget.js'
+	expect_present "${page}" 'id="gitlink-widget-config"'
+	expect_present "${page}" 'widget.js'
 done
-[[ "${failures}" -eq 0 ]]
+tap_done
