@@ -1,0 +1,19 @@
+---
+format: html
+title: "Explicit text colour"
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    badge-background-colour: "#003366"
+    badge-text-colour: "#ffcc00"
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - 'style="background-color: #003366; color: #ffcc00;"'
+---
+
+An explicit text colour wins over the computed one: #1.

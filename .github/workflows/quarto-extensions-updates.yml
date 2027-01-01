@@ -21,3 +21,4 @@ jobs:
       gh-app-id: ${{ vars.APP_ID }}
       scan-directories: |
         docs
+        tests

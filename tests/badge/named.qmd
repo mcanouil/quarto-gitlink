@@ -1,0 +1,18 @@
+---
+format: html
+title: "Named colour badge"
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    badge-background-colour: navy
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - 'style="background-color: navy; color: #ffffff;"'
+---
+
+A named dark background takes white text: #1.

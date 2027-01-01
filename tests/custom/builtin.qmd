@@ -1,0 +1,23 @@
+---
+title: "Custom platforms file with a built-in platform"
+format: html
+extensions:
+  gitlink:
+    platform: github
+    repository-name: quarto-dev/quarto-cli
+    custom-platforms-file: custom-platforms.yml
+filters:
+  - gitlink
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "q2 runs a filter in the folder of the caller, not of the document, so it does not find a file that a relative path names; a Lua filter without the extension shows it (q2 2.0.56)."
+    html:
+      ensureFileRegexMatches:
+        -
+          - 'href="https://github\.com/quarto-dev/quarto-cli/issues/1863"'
+          - 'href="https://github\.com/cderv"'
+---
+
+Issue #1863 and @cderv.

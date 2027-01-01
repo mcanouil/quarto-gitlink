@@ -1,0 +1,24 @@
+---
+title: "Emphasised suffix of a mention"
+format: html
+bibliography: ../refs.bib
+csl: ../apa.csl
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    mentions:
+      - jdoe
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "q2 gives a filter an empty suffix for `[*see also*]`; a Lua filter without the extension shows it (q2 2.0.56)."
+    html:
+      ensureFileRegexMatches:
+        -
+          - '</span> <em>see also</em>'
+---
+
+Emphasised @emphuser [*see also*].

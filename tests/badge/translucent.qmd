@@ -1,0 +1,23 @@
+---
+format: html
+title: "Translucent badge"
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    badge-background-colour: "#003366cc"
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: 'is too transparent'
+          negate: true
+      ensureFileRegexMatches:
+        -
+          - 'style="background-color: #003366cc; color: #ffffff;"'
+---
+
+A mostly opaque dark background takes white text: #1.

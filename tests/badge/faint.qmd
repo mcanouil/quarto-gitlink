@@ -1,0 +1,23 @@
+---
+format: html
+title: "Faint badge"
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    badge-background-colour: "#00000040"
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: '''#00000040'' is too transparent'
+          count: 1
+      ensureFileRegexMatches:
+        -
+          - 'style="background-color: #00000040; color: #ffffff;"'
+---
+
+A faint background cannot reach 4.5:1 on both light and dark pages: #1 and #2.

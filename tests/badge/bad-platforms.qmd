@@ -1,0 +1,23 @@
+---
+title: "Invalid custom platforms"
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    custom-platforms-file: bad-platforms.yml
+format: html
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: 'Failed to load custom platforms'
+          count: 1
+      ensureFileRegexMatches:
+        -
+          - 'style="background-color: #c3c3c3; color: #000000;"'
+---
+
+The built-in platforms still draw a badge: <https://github.com/mcanouil/quarto-gitlink/issues/1>.

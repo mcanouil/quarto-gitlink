@@ -1,0 +1,23 @@
+project:
+  type: website
+
+# No `repo-url`, no `repository-name`, and `_environment` hides the git remote,
+# so no repository resolves.
+website:
+  title: "Gitlink Widget Without Repository"
+  navbar:
+    right:
+      - "#gitlink-widget"
+    left:
+      - href: index.qmd
+        text: Home
+      - href: about.qmd
+        text: About
+
+filters:
+  - gitlink
+
+extensions:
+  gitlink:
+    widget:
+      enabled: true

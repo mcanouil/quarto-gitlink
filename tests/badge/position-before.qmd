@@ -1,0 +1,20 @@
+---
+title: "Badge before the link"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    badge-position: before
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - '>GitHub</span>\s*<a href="https://github\.com/owner/repo/issues/1"'
+        -
+          - '</a><span class="gitlink-badge'
+---
+
+Issue #1.

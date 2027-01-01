@@ -1,0 +1,31 @@
+---
+title: "Widget links turned off"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    widget:
+      enabled: true
+      links:
+        issues: false
+        pull-requests: false
+        releases: false
+        star: false
+        fork: false
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - '"label":"Repository"'
+        -
+          - '"label":"Issues"'
+          - '"label":"Pull Requests"'
+          - '"label":"Releases"'
+          - '"label":"Add a Star"'
+          - '"label":"Create a Fork"'
+---
+
+Issue #1.

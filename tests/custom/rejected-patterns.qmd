@@ -1,0 +1,34 @@
+---
+title: "Invalid custom user patterns"
+format: html
+extensions:
+  gitlink:
+    custom-platforms-file: bad-user-platforms.yml
+    platform: listuser
+    repository-name: owner/repo
+filters:
+  - gitlink
+_quarto:
+  tests:
+    run:
+      extension-test:
+        check: >-
+          LINE_TEXT='User pattern must have exactly one capture group' LINE_TOTAL=4 bash _checks/log.sh custom/rejected-patterns.qmd 'Issue pattern must have one or two capture groups' 'Issue pattern must have one or two capture groups: ()#(%d+)' 'User pattern must be a single string' 'User pattern must start with "@"' 'Invalid Lua regex in issue[1]: invalid pattern capture' 'Invalid Lua regex in issue[2]: unfinished capture' 'Invalid Lua regex in issue[3]: malformed pattern (ends with '\''%'\'')' 'Invalid Lua regex in issue[4]: malformed pattern (missing '\'']'\'')' 'Invalid Lua regex in issue[5]: malformed pattern (missing arguments to '\''%b'\'')' 'Invalid Lua regex in issue[6]: missing '\''['\'' after '\''%f'\'' in pattern' 'Invalid Lua regex in issue[7]: invalid capture index %2' 'Invalid Lua regex in issue[8]: invalid capture index %1'
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: 'Failed to load custom platforms from ''bad-user-platforms\.yml'''
+          count: 1
+        - level: WARN
+          regex: 'Unsupported platform: ''listuser'''
+          count: 1
+      ensureFileRegexMatches:
+        -
+          - 'Hello '
+        -
+          - 'href="https://forge\.example\.org/alice"'
+          - 'href="https://github\.com/alice"' 
+---
+
+Hello @alice.

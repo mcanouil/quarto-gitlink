@@ -1,0 +1,15 @@
+---
+title: "Project metadata: invalid JSON"
+format: html
+filters:
+  - gitlink
+_quarto:
+  tests:
+    run:
+      extension-test:
+        check: bash _checks/invalid-json.sh
+    html:
+      noErrorsOrWarnings: true
+---
+
+The check renders a page whose project metadata file is not JSON.

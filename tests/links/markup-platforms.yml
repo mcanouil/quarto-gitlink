@@ -1,0 +1,20 @@
+# A comment with a ' quote.
+# Each pattern holds characters that Markdown reads as markup.
+platforms:
+  example:
+    display-name: Example
+    base-url: https://git.example.com
+    patterns:
+      issue:
+        - '([^/]+/[^/#]+)#(%d+)'
+        - "T~(%d+)~"
+        - 'Q_(%d+)_x_'
+      merge-request: ["**(%d+)**", '`(%d+)`']
+      commit: ["^(%x+)$"]
+      user: '@(%w+)'
+    url-formats:
+      issue: "/{repo}/issues/{number}"
+      merge-request: "/{repo}/merge-requests/{number}"
+      pull: "/{repo}/merge-requests/{number}"
+      commit: "/{repo}/commit/{sha}"
+      user: "/{username}"

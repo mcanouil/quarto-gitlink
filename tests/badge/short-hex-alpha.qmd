@@ -1,0 +1,23 @@
+---
+format: html
+title: "Short hex with alpha"
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    badge-background-colour: "#036c"
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: 'is too transparent'
+          negate: true
+      ensureFileRegexMatches:
+        -
+          - 'style="background-color: #036c; color: #ffffff;"'
+---
+
+A four-digit hex code expands to eight digits, alpha included: #1.

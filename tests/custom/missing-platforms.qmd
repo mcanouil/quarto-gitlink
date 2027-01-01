@@ -1,0 +1,28 @@
+---
+title: "Missing custom platforms file"
+format: html
+extensions:
+  gitlink:
+    platform: github
+    repository-name: quarto-dev/quarto-cli
+    custom-platforms-file: does-not-exist.yml
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: 'Failed to load custom platforms from ''does-not-exist\.yml'''
+          count: 1
+        - level: WARN
+          regex: 'Unsupported platform'
+          negate: true
+      ensureFileRegexMatches:
+        -
+          - 'href="https://github\.com/quarto-dev/quarto-cli/issues/1863"'
+          - 'href="https://github\.com/cderv"'
+---
+
+Issue #1863 and @cderv.

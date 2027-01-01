@@ -1,0 +1,32 @@
+---
+title: "Patterns read as written"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    platform: example
+    # A path from the project root, as q2 reads a relative path from the folder of the caller.
+    custom-platforms-file: /links/markup-platforms.yml
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - '<a href="https://git\.example\.com/o/r/issues/1" title="Example">o/r#1</a>'
+          - '<a href="https://git\.example\.com/owner/repo/issues/2" title="Example">#2</a>'
+          - '<a href="https://git\.example\.com/owner/repo/issues/3" title="Example">#3</a>'
+          - '<a href="https://git\.example\.com/owner/repo/merge-requests/4" title="Example">!4</a>'
+          - '<a href="https://git\.example\.com/owner/repo/merge-requests/5" title="Example">!5</a>'
+---
+
+o/r#1
+
+T\~2\~
+
+Q\_3\_x\_
+
+\*\*4\*\*
+
+\`5\`

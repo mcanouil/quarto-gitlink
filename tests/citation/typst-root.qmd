@@ -1,0 +1,26 @@
+---
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+title: "Bibliography path from the project root in Typst"
+bibliography: /citation/refs.bib
+format:
+  typst:
+    keep-typ: true
+csl: apa.csl
+filters:
+  - gitlink
+_quarto:
+  tests:
+    typst:
+      ensureTypstFileRegexMatches:
+        -
+          - '@canouil_nacho_2020'
+          - '"https://github\.com/mcanouil"'
+        -
+          - '"https://github\.com/canouil"'
+---
+
+Published in 2020 [@canouil_nacho_2020].
+
+Thanks to @mcanouil for the review.

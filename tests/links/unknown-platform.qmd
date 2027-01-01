@@ -1,0 +1,25 @@
+---
+title: "Unknown platform"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    platform: nowhere
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: 'Unsupported platform: ''nowhere'''
+          count: 1
+      ensureFileRegexMatches:
+        -
+          - 'Issue #1'
+        -
+          - 'gitlink-badge'
+---
+
+Issue #1.

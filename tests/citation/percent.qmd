@@ -1,0 +1,27 @@
+---
+title: "Percent sign in a reference"
+format: html
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    mentions:
+      - team%dev
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      # Pandoc warns about the `%` of the address, which the filter keeps as written.
+      noErrors: true
+      ensureFileRegexMatches:
+        -
+          - 'href="https://github\.com/team%dev"'
+          - 'href="https://github\.com/my%25org/repo/issues/5"'
+          - 'href="https://github\.com/my%25org/repo/commit/1a2b3c4d5e"'
+---
+
+Ping @team%dev.
+
+Issue https://github.com/my%25org/repo/issues/5.
+
+Commit https://github.com/my%25org/repo/commit/1a2b3c4d5e.
