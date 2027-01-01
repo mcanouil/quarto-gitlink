@@ -1,0 +1,24 @@
+---
+title: "Project metadata: empty"
+format: html
+filters:
+  - ../_filters/break-execute-info.lua
+  - gitlink
+break-execute-info: empty
+extensions:
+  gitlink:
+    repository-name: owner/repo
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: 'Could not read the project metadata \(file is empty\) from ''[^'']+''\. '
+          count: 1
+      ensureFileRegexMatches:
+        -
+          - '<a href="https://github\.com/owner/repo/issues/1" title="GitHub">#1</a>'
+---
+
+The reference #1 still converts when the project metadata cannot be read.

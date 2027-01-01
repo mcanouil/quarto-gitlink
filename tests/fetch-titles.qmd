@@ -1,0 +1,19 @@
+---
+title: "Fetch titles"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    fetch-titles: true
+_quarto:
+  tests:
+    run:
+      extension-test:
+        check: bash _checks/fetch-titles.sh
+    html:
+      noErrorsOrWarnings: true
+---
+
+The check renders the addresses with a stub curl, so no request leaves the machine.

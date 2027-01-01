@@ -1,0 +1,22 @@
+---
+title: "Widget discussions"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    widget:
+      enabled: true
+      links:
+        discussions: true
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - '"label":"Discussions"'
+          - '"href":"https://github\.com/owner/repo/discussions"'
+---
+
+Issue #1.

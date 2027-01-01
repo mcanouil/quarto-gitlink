@@ -1,0 +1,15 @@
+---
+title: "Widget test: Codeberg"
+extensions:
+  gitlink:
+    platform: codeberg
+    repository-name: forgejo/forgejo
+    widget:
+      enabled: true
+      # No sponsor: Codeberg has no URL for one, and Quarto 1.11 merges the project map in.
+      sponsor: ""
+---
+
+The widget on this page should target Codeberg (forgejo/forgejo): git-branch trigger icon, counts from the Codeberg API, and no Discussions or Sponsor entries.
+
+The page declares its whole `extensions.gitlink` map, because Quarto before 1.11 does not merge it with the project map.

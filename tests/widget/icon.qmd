@@ -1,0 +1,22 @@
+---
+title: "Widget icon"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    widget:
+      enabled: true
+      icon: bug
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - '"icon":"bug"'
+        -
+          - '"icon":"mark-github"'
+---
+
+Issue #1.

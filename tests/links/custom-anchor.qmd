@@ -1,0 +1,20 @@
+---
+title: "Custom pattern that looks like a comment anchor"
+extensions:
+  gitlink:
+    platform: noteforge
+    repository-name: owner/repo
+    # A path from the project root, as q2 reads a relative path from the folder of the caller.
+    custom-platforms-file: /links/note-platforms.yml
+format: html
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - 'href="https://noteforge\.example\.org/other/proj/issues/5"'
+---
+
+Short reference: other/proj#note_5

@@ -1,0 +1,25 @@
+---
+format: html
+title: "Faint without links"
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    badge-background-colour: "#0000ff40"
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: 'is too transparent'
+          negate: true
+      ensureFileRegexMatches:
+        -
+          - 'This page has no reference'
+        -
+          - 'gitlink-badge'
+---
+
+This page has no reference, so no badge is drawn and nothing warns.

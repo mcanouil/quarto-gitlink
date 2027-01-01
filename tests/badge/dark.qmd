@@ -1,0 +1,18 @@
+---
+format: html
+title: "Dark badge"
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    badge-background-colour: "#003366"
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - 'style="background-color: #003366; color: #ffffff;"'
+---
+
+A dark background takes white text: #1.

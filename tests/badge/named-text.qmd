@@ -1,0 +1,19 @@
+---
+format: html
+title: "Named text colour"
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    badge-background-colour: "#003366"
+    badge-text-colour: white
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - 'style="background-color: #003366; color: white;"'
+---
+
+A named text colour is used as given: #1.

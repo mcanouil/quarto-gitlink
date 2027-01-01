@@ -1,0 +1,39 @@
+---
+title: "Widget defaults"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    widget:
+      enabled: true
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - 'id="gitlink-widget-config"'
+          - 'quarto-gitlink-widget[-/][0-9.]+/widget\.js'
+          - 'quarto-gitlink-widget[-/][0-9.]+/widget\.css'
+          - '"href":"https://github\.com/owner/repo"'
+          - '"href":"https://github\.com/owner/repo/issues"'
+          - '"href":"https://github\.com/owner/repo/pulls"'
+          - '"href":"https://github\.com/owner/repo/releases"'
+          - '"href":"https://github\.com/owner/repo/fork"'
+          - '"label":"Repository"'
+          - '"label":"Issues"'
+          - '"label":"Pull Requests"'
+          - '"label":"Releases"'
+          - '"label":"Add a Star"'
+          - '"label":"Create a Fork"'
+          - '"icon":"mark-github"'
+          - '"endpoint":"https://api\.github\.com/repos/owner/repo"'
+          - '"menuLabel":"GitHub repository menu"'
+        -
+          - '"label":"Discussions"'
+          - '"label":"Sponsor"'
+          - 'widget-navbar-tools\.css'
+---
+
+Issue #1.

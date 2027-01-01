@@ -1,0 +1,31 @@
+---
+title: "Widget extra links"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    widget:
+      enabled: true
+      extra-links:
+        - text: "Q&A"
+          href: "/discussions/categories/q-a"
+          icon: question
+        - text: "Quarto"
+          href: "https://quarto.org"
+          icon: globe
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - '"text":"Q\\u0026A"'
+          - '"href":"https://github\.com/owner/repo/discussions/categories/q-a"'
+          - '"icon":"question"'
+          - '"text":"Quarto"'
+          - '"href":"https://quarto\.org"'
+          - '"icon":"globe"'
+---
+
+Issue #1.

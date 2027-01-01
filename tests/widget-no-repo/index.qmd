@@ -1,0 +1,18 @@
+---
+title: "Home"
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: 'Widget is enabled but no repository could be resolved'
+          negate: true
+      ensureFileRegexMatches:
+        -
+          - 'The widget is enabled, but no repository resolves'
+        -
+          - 'gitlink-widget-config'
+---
+
+The widget is enabled, but no repository resolves.

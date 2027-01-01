@@ -1,0 +1,27 @@
+---
+title: "normalize-links false"
+extensions:
+  gitlink:
+    repository-name: quarto-dev/quarto-cli
+    normalize-links: false
+format: html
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - 'Text \(https://github\.com/quarto-dev/quarto-cli/pull/1863#issuecomment-1215452392\)'
+          - 'Text\(https://github\.com/quarto-dev/quarto-cli/issues/1864\)'
+        -
+          - 'title="GitHub"'
+---
+
+Bare: https://github.com/quarto-dev/quarto-cli/pull/1863#issuecomment-1215452392
+
+Parens: Text (https://github.com/quarto-dev/quarto-cli/pull/1863#issuecomment-1215452392)
+
+Attached: Text(https://github.com/quarto-dev/quarto-cli/issues/1864)
+
+Autolink: <https://github.com/quarto-dev/quarto-cli/pull/1863#issuecomment-1215452392>

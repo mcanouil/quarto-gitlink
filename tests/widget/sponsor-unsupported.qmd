@@ -1,0 +1,31 @@
+---
+title: "Widget sponsor without a sponsor URL"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    platform: codeberg
+    widget:
+      enabled: true
+      sponsor: someone
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: 'Ignoring ''widget.sponsor'': platform ''codeberg'' defines no sponsor URL'
+          count: 1
+      ensureFileRegexMatches:
+        -
+          - '"label":"Repository"'
+          - '"icon":"git-branch"'
+          - '"endpoint":"https://codeberg\.org/api/v1/repos/owner/repo"'
+        -
+          - '"label":"Sponsor"'
+          - '"label":"Discussions"'
+---
+
+Issue #1.

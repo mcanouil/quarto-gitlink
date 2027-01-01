@@ -1,0 +1,23 @@
+---
+title: "Widget only"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    enabled: false
+    widget:
+      enabled: true
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - 'id="gitlink-widget-config"'
+          - 'Issue #1\.'
+        -
+          - 'gitlink-badge'
+---
+
+Issue #1.

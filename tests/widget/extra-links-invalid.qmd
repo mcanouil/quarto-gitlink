@@ -1,0 +1,32 @@
+---
+title: "Widget extra links that are ignored"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    widget:
+      enabled: true
+      extra-links:
+        - text: "No target"
+        - text: "Relative"
+          href: "docs/page"
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: 'Ignoring ''widget.extra-links'' entry without both ''text'' and ''href'''
+        - level: WARN
+          regex: 'Ignoring ''widget.extra-links'' entry ''Relative'''
+      ensureFileRegexMatches:
+        -
+          - '"label":"Repository"'
+        -
+          - '"label":"No target"'
+          - '"label":"Relative"'
+---
+
+Issue #1.

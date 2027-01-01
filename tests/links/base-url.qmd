@@ -1,0 +1,21 @@
+---
+title: "Base URL"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    platform: gitea
+    base-url: https://git.example.com/gitea
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - '<a href="https://git\.example\.com/gitea/owner/repo/issues/1" title="Gitea">#1</a>'
+        -
+          - 'https://gitea\.com'
+---
+
+Issue #1.

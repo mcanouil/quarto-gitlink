@@ -1,0 +1,37 @@
+---
+title: "Citations and mentions in Typst"
+bibliography: refs.bib
+format:
+  typst:
+    keep-typ: true
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    mentions:
+      - jdoe
+csl: apa.csl
+filters:
+  - gitlink
+_quarto:
+  tests:
+    typst:
+      ensureTypstFileRegexMatches:
+        -
+          - '@canouil_nacho_2020'
+          - '"https://github\.com/mcanouil"'
+          - '"https://github\.com/jdoe"'
+          - '"https://github\.com/prefixuser"'
+          - '"https://github\.com/multib"'
+        -
+          - '"https://github\.com/canouil"'
+---
+
+Published in 2020 [@canouil_nacho_2020].
+
+Thanks to @mcanouil for the review.
+
+Forced mention @jdoe.
+
+Prefixed [see @prefixuser].
+
+Several [@multia; @multib].

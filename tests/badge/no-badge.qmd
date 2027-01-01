@@ -1,0 +1,26 @@
+---
+format: html
+title: "No badge"
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    show-platform-badge: false
+    badge-background-colour: "#ff000040"
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: 'is too transparent'
+          negate: true
+      ensureFileRegexMatches:
+        -
+          - '<a href="https://github\.com/mcanouil/quarto-gitlink/issues/1" title="GitHub">#1</a>'
+        -
+          - 'gitlink-badge'
+---
+
+Without a badge, a faint background does not warn: #1.

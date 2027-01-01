@@ -1,0 +1,14 @@
+platforms:
+  example:
+    base-url: https://git.example.com
+    patterns:
+      issue: ["#(%d+)"]
+      merge-request: ["!(%d+)"]
+      commit: ["^(%x+)$"]
+      user: "@(%w+)"
+    url-formats:
+      issue: "/{repo}/issues/{number}"
+      merge-request: "/{repo}/merge-requests/{number}"
+      pull: "/{repo}/merge-requests/{number}"
+      commit: "/{repo}/commit/{sha}"
+      user: "/{username}"

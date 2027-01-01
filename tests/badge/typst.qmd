@@ -1,0 +1,22 @@
+---
+title: "Typst badge"
+format:
+  typst:
+    keep-typ: true
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    badge-background-colour: "#003366"
+    badge-text-colour: white
+filters:
+  - gitlink
+_quarto:
+  tests:
+    typst:
+      ensureTypstFileRegexMatches:
+        -
+          - 'fill: rgb\("#003366"\)'
+          - 'fill: rgb\("#FFFFFF"\)'
+---
+
+Typst draws the badge in the same colours: #1.

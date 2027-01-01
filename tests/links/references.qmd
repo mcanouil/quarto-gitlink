@@ -1,0 +1,27 @@
+---
+title: "References"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - '<a href="https://github\.com/owner/repo/issues/1" title="GitHub">#1</a>'
+          - '<a href="https://github\.com/o/r/issues/2" title="GitHub">o/r#2</a>'
+          - '<a href="https://github\.com/owner/repo/issues/3" title="GitHub">#3</a>'
+          - '<a href="https://github\.com/owner/repo/issues/4" title="GitHub">#4</a>'
+          - '<a href="https://github\.com/someone" title="GitHub">@someone</a>'
+          - '<a href="https://github\.com/owner/repo/commit/1a2b3c4d5e" title="GitHub">1a2b3c4</a>'
+          - '<a href="https://github\.com/jane/repo/commit/1a2b3c4d" title="GitHub">jane@1a2b3c4</a>'
+          - '<a href="https://github\.com/o/r/commit/1a2b3c4d" title="GitHub">o/r@1a2b3c4</a>'
+          - '\(<span><a href="https://github\.com/owner/repo/issues/5" title="GitHub">#5</a>'
+---
+
+Issue #1, other o/r#2, pair #3,#4, mention @someone, commit 1a2b3c4d5e, fork jane@1a2b3c4d, cross o/r@1a2b3c4d.
+
+In brackets (#5).

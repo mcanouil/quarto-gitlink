@@ -1,0 +1,20 @@
+---
+title: "Widget style for navbar tools"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    widget:
+      enabled: true
+      style-navbar-tools: true
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - 'quarto-gitlink-widget[-/][0-9.]+/widget-navbar-tools\.css'
+---
+
+Issue #1.

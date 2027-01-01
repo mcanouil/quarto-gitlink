@@ -1,0 +1,50 @@
+---
+title: "Citations and mentions in LaTeX"
+format: latex
+bibliography: ../refs.bib
+csl: ../apa.csl
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    mentions:
+      - jdoe
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "defect: on q2, the filter reads the bibliography of a page in a subfolder from the wrong folder, and the render fails (q2 2.0.56)."
+    latex:
+      noErrors: true
+      ensureFileRegexMatches:
+        -
+          - 'Canouil et al\., 2020'
+          - '\{https://github\.com/mcanouil\}'
+          - '\{https://github\.com/jdoe\}'
+          - '\{https://github\.com/bracketuser\}'
+          - '\{https://github\.com/prefixuser\}'
+        -
+          - '\{https://github\.com/canouil\}'
+          - '\{https://github\.com/smith\}'
+          - '\{https://github\.com/endhyphen'
+---
+
+Published in 2020 [@canouil_nacho_2020].
+
+Thanks to @mcanouil for the review.
+
+Forced mention @jdoe.
+
+Unknown key @smith_unknown_2021.
+
+Bracketed [@bracketuser].
+
+Prefixed [see @prefixuser].
+
+Braced @{endhyphen-}.
+
+## References {.unnumbered}
+
+::: {#refs}
+:::

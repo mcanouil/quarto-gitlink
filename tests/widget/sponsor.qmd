@@ -1,0 +1,22 @@
+---
+title: "Widget sponsor"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    widget:
+      enabled: true
+      sponsor: someone
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - '"label":"Sponsor"'
+          - '"href":"https://github\.com/sponsors/someone\?o=esb"'
+          - '"icon":"heart"'
+---
+
+Issue #1.

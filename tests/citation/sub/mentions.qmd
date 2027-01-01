@@ -1,0 +1,81 @@
+---
+title: "Citations and mentions"
+bibliography: ../refs.bib
+format:
+  html: default
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    mentions:
+      - jdoe
+csl: ../apa.csl
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      # The citations that stay citations have no entry.
+      noErrors: true
+      ensureFileRegexMatches:
+        -
+          - 'Canouil et al\., 2020'
+          - 'id="ref-canouil_nacho_2020"'
+          - 'href="https://github\.com/mcanouil"'
+          - 'href="https://github\.com/jdoe"'
+          - 'href="https://github\.com/bracketuser"'
+          - 'href="https://github\.com/prefixuser"'
+          - 'Prefixed see '
+          - 'href="https://github\.com/locatoruser"'
+          - '</span>, p\.(&nbsp;| )3'
+          - 'href="https://github\.com/suppressuser"'
+          - '</span> p\.(&nbsp;| )3'
+          - '</span> \(see above\)'
+          - '</span>\)\.</p>'
+          - 'href="https://github\.com/multia"'
+          - 'href="https://github\.com/multib"'
+          - '</span>; <span>'
+          - 'mixeduser\?'
+          - 'href="https://github\.com/jane-doe/quarto-gitlink/commit/1a2b3c4d"'
+        -
+          - 'href="https://github\.com/canouil"'
+          - 'id="ref-jdoe"'
+          - 'href="https://github\.com/smith"'
+          - '\[@bracketuser\]'
+          - 'href="https://github\.com/endhyphen'
+          - 'href="https://github\.com/mixeduser"'
+---
+
+Published in 2020 [@canouil_nacho_2020].
+
+Thanks to @mcanouil for the review.
+
+Forced mention @jdoe.
+
+Unknown key @smith_unknown_2021.
+
+Bracketed [@bracketuser].
+
+Prefixed [see @prefixuser].
+
+Locator [@locatoruser, p. 3].
+
+Suppressed -@suppressuser.
+
+Braced @{endhyphen-}.
+
+In-text locator @pageuser [p. 3].
+
+In-text note @noteuser [(see above)].
+
+Parenthesised [(see @parenuser)].
+
+Several [@multia; @multib].
+
+Mixed [@mixeduser; @canouil_nacho_2020].
+
+Fork commit jane-doe@1a2b3c4d.
+
+## References {.unnumbered}
+
+::: {#refs}
+:::

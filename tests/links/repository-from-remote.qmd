@@ -1,0 +1,15 @@
+---
+title: "Repository name from the git remote"
+format: html
+filters:
+  - gitlink
+_quarto:
+  tests:
+    run:
+      extension-test:
+        check: bash _checks/repository-name.sh
+    html:
+      noErrorsOrWarnings: true
+---
+
+The check renders pages in a repository of its own.

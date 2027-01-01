@@ -1,0 +1,18 @@
+---
+format: html
+title: "boundary-white"
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    badge-background-colour: "#757575"
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - 'style="background-color: #757575; color: #ffffff;"'
+---
+
+Just below the contrast boundary, the badge takes white text: #1.

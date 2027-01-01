@@ -1,0 +1,20 @@
+---
+title: "Badge before the link in Typst"
+format: 
+  typst:
+    keep-typ: true
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    badge-position: before
+_quarto:
+  tests:
+    typst:
+      ensureTypstFileRegexMatches:
+        -
+          - '\[GitHub\]\)\)\s*#link\("https://github\.com/owner/repo/issues/1"\)'
+---
+
+Issue #1.

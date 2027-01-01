@@ -1,0 +1,44 @@
+---
+title: "Custom platform mentions"
+format: html
+extensions:
+  gitlink:
+    custom-platforms-file: custom-platforms.yml
+    platform: forge
+    repository-name: owner/repo
+filters:
+  - gitlink
+_quarto:
+  tests:
+    html:
+      noErrors: true
+      printsMessage:
+        - level: WARN
+          regex: 'platform: must be one of'
+          negate: true
+      ensureFileRegexMatches:
+        -
+          - 'href="https://forge\.example\.org/alice"'
+          - 'href="https://forge\.example\.org/owner/repo/issues/42"'
+          - 'href="https://forge\.example\.org/owner/repo/issues/12"'
+          - 'href="https://forge\.example\.org/owner/repo/issues/5"'
+          - 'href="https://forge\.example\.org/owner/repo/commit/1a2b3c4d"'
+          - 'href="https://forge\.example\.org/owner/repo/issues/7"'
+          - 'href="https://forge\.example\.org/owner/repo/merge_requests/8"'
+          - 'href="https://forge\.example\.org/owner/repo/commit/1a2b3c4d5e"'
+          - 'href="https://forge\.example\.org/other/proj/issues/9"'
+        -
+          - 'href="https://forge\.example\.org/alice_x"'
+---
+
+Hello @alice and @alice_x.
+
+Ticket PROJ-42.
+
+Short ticket JIRA-12.
+
+Repeated digit ticket DUP-55.
+
+Revision rev:1a2b3c4d.
+
+Issue #7, request !8, commit 1a2b3c4d5e, cross other/proj#9.

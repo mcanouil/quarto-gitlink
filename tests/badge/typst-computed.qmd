@@ -1,0 +1,21 @@
+---
+title: "Typst computed badge"
+format:
+  typst:
+    keep-typ: true
+extensions:
+  gitlink:
+    repository-name: mcanouil/quarto-gitlink
+    badge-background-colour: "#003366cc"
+filters:
+  - gitlink
+_quarto:
+  tests:
+    typst:
+      ensureTypstFileRegexMatches:
+        -
+          - 'fill: rgb\("#003366cc"\)'
+          - 'fill: rgb\("#ffffff"\)'
+---
+
+Typst takes the computed text colour on a translucent background: #1.

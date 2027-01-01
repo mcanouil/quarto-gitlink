@@ -1,0 +1,37 @@
+---
+title: "normalize-links true"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: quarto-dev/quarto-cli
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - '<p>Fragment bare: https://github\.com/quarto-dev/quarto-cli/pull/1863#event-1215452392</p>'
+          - 'Text \(https://github\.com/quarto-dev/quarto-cli/issues/1864#event-1\)</p>'
+          - 'href="https://github\.com/quarto-dev/quarto-cli/pull/1865#partial-timeline" class="uri">https://github\.com/quarto-dev/quarto-cli/pull/1865#partial-timeline</a>'
+          - 'href="https://github\.com/quarto-dev/quarto-cli/pull/1866/files"'
+          - 'href="https://github\.com/quarto-dev/quarto-cli/pull/12870" title="GitHub">#12870</a>'
+          - 'href="https://github\.com/quarto-dev/quarto-cli/issues/1867" title="GitHub">#1867</a>'
+          - 'href="https://github\.com/quarto-dev/quarto-cli/pull/1868" title="GitHub">#1868</a>'
+        -
+          - 'href="https://github\.com/quarto-dev/quarto-cli/pull/1866"'
+---
+
+Fragment bare: https://github.com/quarto-dev/quarto-cli/pull/1863#event-1215452392
+
+Fragment in parentheses: Text (https://github.com/quarto-dev/quarto-cli/issues/1864#event-1)
+
+Fragment autolink: <https://github.com/quarto-dev/quarto-cli/pull/1865#partial-timeline>
+
+Files tab: <https://github.com/quarto-dev/quarto-cli/pull/1866/files>
+
+Trailing slash: https://github.com/quarto-dev/quarto-cli/pull/12870/
+
+Plain issue: https://github.com/quarto-dev/quarto-cli/issues/1867.
+
+Plain pull in parentheses: (https://github.com/quarto-dev/quarto-cli/pull/1868)

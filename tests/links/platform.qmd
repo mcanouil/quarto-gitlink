@@ -1,0 +1,20 @@
+---
+title: "Platform"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    platform: gitlab
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        -
+          - '<a href="https://gitlab\.com/owner/repo/-/merge_requests/3" title="GitLab">!3</a>'
+          - '<a href="https://gitlab\.com/g/p/-/merge_requests/3" title="GitLab">g/p!3</a>'
+          - 'aria-label="GitLab platform"'
+---
+
+Merge request !3 and g/p!3.

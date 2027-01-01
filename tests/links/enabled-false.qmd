@@ -1,0 +1,25 @@
+---
+title: "Disabled"
+format: html
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    enabled: false
+_quarto:
+  tests:
+    html:
+      # Without the filter, `@someone` is a citation that has no entry.
+      noErrors: true
+      ensureFileRegexMatches:
+        -
+          - 'Issue #1, '
+          - ' and 1a2b3c4d5e\.'
+        -
+          - 'gitlink-badge'
+          - 'github\.com/owner'
+          - 'gitlink-widget'
+---
+
+Issue #1, @someone and 1a2b3c4d5e.

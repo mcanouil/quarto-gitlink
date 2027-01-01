@@ -1,5 +1,0 @@
----
-title: "Home"
----
-
-The widget is enabled, but no repository resolves.

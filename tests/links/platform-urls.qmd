@@ -1,0 +1,62 @@
+---
+title: "Platform URLs"
+format: commonmark
+filters:
+  - gitlink
+extensions:
+  gitlink:
+    repository-name: owner/repo
+    # A path from the project root, as q2 reads a relative path from the folder of the caller.
+    custom-platforms-file: /links/example-platforms.yml
+_quarto:
+  tests:
+    commonmark:
+      ensureFileRegexMatches:
+        -
+          - '\[o/r\\?#1\s+\(GitHub\)\]\(https://github\.com/o/r/issues/1\)'
+          - '\[o/r\\?#2\s+\(comment\)\s+\(GitHub\)\]\(https://github\.com/o/r/pull/2#discussion_r5\)'
+          - '\[o/r\\?@0123456\s+\(GitHub\)\]\(https://github\.com/o/r/commit/0123456789\)'
+          - '\[\\?@someone\s+\(GitHub\)\]\(https://github\.com/someone\)'
+          - '\[group/project\\?!3\s+\(GitLab\)\]\(https://gitlab\.com/group/project/-/merge_requests/3\)'
+          - '\[o/r\\?#4\s+\(Codeberg\)\]\(https://codeberg\.org/o/r/pulls/4\)'
+          - '\[\\?#5\s+\(Gitea\)\]\(https://gitea\.com/owner/repo/issues/5\)'
+          - '\[o/r\\?#6\s+\(Bitbucket\)\]\(https://bitbucket\.org/o/r/pull-requests/6\)'
+          - '\[o/r\\?@0123456\s+\(Bitbucket\)\]\(https://bitbucket\.org/o/r/commits/0123456789\)'
+          - '\[o/r\\?!7\s+\(Example\)\]\(https://git\.example\.com/o/r/merge-requests/7\)'
+          - '\[o/r\\?@0123456\s+\(Example\)\]\(https://git\.example\.com/o/r/commit/0123456789\)'
+          - '\[\\?@someone\s+\(Example\)\]\(https://git\.example\.com/someone\)'
+          - 'https://example\.com/o/r/issues/8'
+          - 'xhttps://github\.com/o/r/issues/9'
+        -
+          - '\]\(https://example\.com'
+          - '\]\(xhttps'
+          - '\]\(https://github\.com/o/r/issues/9'
+---
+
+https://github.com/o/r/issues/1
+
+https://github.com/o/r/pull/2#discussion_r5
+
+https://github.com/o/r/commit/0123456789
+
+https://github.com/someone
+
+https://gitlab.com/group/project/-/merge_requests/3
+
+https://codeberg.org/o/r/pulls/4
+
+https://gitea.com/owner/repo/issues/5
+
+https://bitbucket.org/o/r/pull-requests/6
+
+https://bitbucket.org/o/r/commits/0123456789
+
+https://git.example.com/o/r/merge-requests/7
+
+https://git.example.com/o/r/commit/0123456789
+
+https://git.example.com/someone
+
+https://example.com/o/r/issues/8
+
+xhttps://github.com/o/r/issues/9

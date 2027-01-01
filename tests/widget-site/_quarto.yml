@@ -1,0 +1,49 @@
+project:
+  type: website
+
+website:
+  title: "Gitlink Widget Test"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: codeberg.qmd
+        text: Codeberg
+      - href: widget-only.qmd
+        text: Widget-only
+    right:
+      - text: "GitHub"
+        href: "#gitlink-widget"
+        aria-label: "GitHub"
+    tools:
+      - icon: github
+        text: "GitHub fallback"
+        href: "https://github.com/mcanouil/quarto-gitlink#gitlink-widget"
+    search: true
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+
+filters:
+  - gitlink
+
+extensions:
+  gitlink:
+    platform: github
+    repository-name: mcanouil/quarto-gitlink
+    widget:
+      enabled: true
+      links:
+        discussions: true
+      extra-links:
+        - text: "Q&A"
+          href: "/discussions/categories/q-a"
+          icon: question
+        - text: "Quarto"
+          href: "https://quarto.org"
+          icon: globe
+      sponsor: mcanouil
+      style-navbar-tools: true

@@ -1,0 +1,15 @@
+---
+title: "No built-in platforms"
+format: html
+filters:
+  - gitlink
+_quarto:
+  tests:
+    run:
+      extension-test:
+        check: bash _checks/no-builtin-platforms.sh
+    html:
+      noErrorsOrWarnings: true
+---
+
+The check renders a copy of the extension without its platforms file.
